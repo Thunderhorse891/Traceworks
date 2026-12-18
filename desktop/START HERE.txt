@@ -1,88 +1,91 @@
-TRACEWORKS   /   SCOUT                                  Windows x64 · 2.0
+ROOK   /   TRACEWORKS                                  Windows x64
 
-GET STARTED
+OPEN ROOK
 
-1. In File Explorer, right-click the ZIP and choose Extract All.
-   Keep the extracted folder together in a location approved by your firm.
-2. Open TraceWorks.exe. The portable build contains Python and the local model.
-   To put Scout on your desktop, make a shortcut to TraceWorks.exe.
-3. Select Float for the always-on-top owl. Drag to move it. Click it to
-   reopen the window. Right-click to quit. Closing clears the session.
+1. Right-click Rook-Windows-x64.zip and choose Extract All. Use a short local
+   path, such as C:\Tools. Open the extracted Rook folder.
+2. Double-click Rook.exe. Keep app and runtime beside it. Running the EXE
+   inside the ZIP or moving it out of this folder can break startup.
+3. For a desktop shortcut, right-click Rook.exe, select Show more options,
+   then Send to and Desktop (create shortcut). No administrator account,
+   Python installation, billing account or API key is needed.
 
-No administrator access, startup task or payment account is needed.
-This build is unsigned. If Windows or firm policy blocks it, use IT review.
-Do not turn off security settings.
+This release is unsigned. If a device policy blocks it, ask IT to review
+the package. It does not install a service, change startup or auto-update.
 
-TRY IT WITHOUT CLIENT DATA
+USE THE CHAT
 
-  Public search term       @NASA
-  Optional local question  Public profiles
+Type a question and press Enter or the arrow. Check the small preview
+under the box before submitting. Quotation marks help separate a public
+term from a longer question. Type help for examples.
 
-Check the four selected providers and choose Search. Open Source log to see
-which completed. In Leads, ask about a topic such as space exploration.
-Scout shows matching title and snippet text. Check Open source, then use
-Add to brief. Edit your note in Brief. Export brief creates an HTML file.
-Open it and press Ctrl+P to print or save a PDF. JSON is a separate export.
+    Who was Ada Lovelace?
+    Find public profiles for @NASA
+    Which of those mention Canada?
+    Find companies called Siemens in Germany
+    Find books by Jane Austen
+    Where do I find parcel records in Cook County, Illinois?
+    Who owns 1 Centre Street, New York, NY 10007?
+    Property ID 194308 in Travis County, TX
+    Where do I find a deed in Ontario, Canada?
+    Recent sale prices in EC1V 3AP
+    Map "Eiffel Tower, Paris, France"
+    Decode 849VCWC8+R9
 
-  Public search term       Microsoft
-  Optional local question  Texas business registrations
+Drag Rook or the title to move. Click the raven or chevron to hide or
+reopen the chat. Escape hides it. The plus button or Ctrl+N starts fresh.
+The square stops waiting. A request sent earlier may still finish.
+Scroll within longer answers. Click a source to open it in your browser.
+Use the three dots to copy, save plain text or quit. Ctrl+S saves an answer.
 
-Use Business mode and select Texas franchise tax. It looks for active
-taxpayers whose names start with your term. Compare the filing identifier
-and entity name with the Comptroller's official records. Other registries
-have different coverage.
+WHAT THE RESULTS MEAN
 
-  Optional local question  Probate filings in Williamson County
+Rook uses an English question parser and a local model to rank public
+results and extract passages. It handles the supported question types.
+It cannot independently verify the owner of a profile or find every
+online mention. A second question like “Tell me more” uses the last
+name or business results. Start a fresh question to change subjects.
 
-Choose Courts and then Web & records. Select the court portal and search
-its index manually. Scout does not submit county forms, buy documents or
-automatically retrieve court files. DOJ releases are news, not court
-decisions. A clerk's search may need an account or payment.
-To add a manual citation, choose Add a source, enter a public URL and
-title, and note the docket number, filing date or page you reviewed.
-Never paste private access links, session URLs or credentials.
+Include city and country for maps. Include county and state for US land.
+Direct parcel details are available for NYC primary tax-lot addresses,
+Travis County, TX and Williamson County, TX. For New York City include the
+borough and NY, or use New York, NY. For Texas name the county explicitly.
+The listed owner is a data field. Check the deed for title. Postcode sale
+prices in England and Wales can refer to different properties.
 
-WHAT GOES WHERE
+Official registry guides and the local OpenAddresses catalog can point
+to another office, dataset or paid document service. Review the issuing
+authority, coverage and update dates. Catalog references may be stale.
+A map candidate or Plus Code describes a place only. No map verifies a
+parcel boundary, owner, occupant or legal interest. A partial or missing
+result does not establish absence.
 
-- The first field goes to checked services only when you start a search.
-  Browser search buttons submit your term to the named website. A leading
-  @ is removed for profile searches. Email-shaped input goes to Web only.
-  Official portal links open without sending your term. A service may log
-  queries, timestamps and network information. Your browser may keep history.
-- Keep privileged facts, internal notes and client files out of public
-  queries. Only search public material authorized for the assignment.
-- The goal field and questions about results stay in Scout. Local AI ranks
-  leads and retrieves passages from snippets. It does not read the full
-  linked pages, infer identity or make legal findings.
-- No external AI login is required. Optional Brave Search and CourtListener
-  keys go only to their respective providers, and usage may incur charges.
-  Enter approved keys under API keys, then check those providers. New
-  clears the working brief. To forget keys, select Clear keys or quit.
-- Up to eight leads per provider per search. The four profile indexes do
-  not cover every website. Use the public web buttons for broader coverage.
-  No result, downtime and a blocked request have different meanings.
-  A matching label is not proof of identity or account ownership.
-- Scout keeps the session in memory. HTML/JSON exports are unencrypted and
-  include the query, selected leads, reviewer notes and provider log.
-  Save only to an approved folder. Scout does not email, upload, monitor
-  your screen, or automatically save to a matter. Record the original
-  source separately if needed. These reports are not forensic captures.
+PRIVACY AND CONNECTIONS
 
-TROUBLESHOOTING
+Local help, directories, full Plus Codes and follow-ups on retrieved name
+results can work offline. Live searches and opening links require internet.
+Only use public search terms authorized for these services. Public providers
+can log searches and network information. Keep client facts, privileged
+notes, credentials and private contact details out of the question box.
+Local filtering is a convenience and cannot catch every sensitive phrase.
 
-If the app cannot start, confirm the ZIP has finished extracting. Use a
-short folder path. Confirm app, runtime and TraceWorks.exe are together.
-The supplied runtime is Windows x64. An IT reviewer can see startup errors
-from a terminal opened inside the extracted folder with this command.
+The app does not automatically visit result pages, use a browser session,
+submit restricted forms, order documents, contact anyone or connect to
+firm software. It does not write a chat log. Closing Rook ends the session.
+Copied text, saved files, browser history and provider logs may persist.
+Saved answers are unencrypted. Use an approved folder.
+
+IF IT WILL NOT OPEN
+
+Confirm the extracted folder contains Rook.exe, app\start.py and
+runtime\pythonw.exe. If a managed device blocks it, keep safeguards in
+place. An IT reviewer can open a terminal in the extracted Rook folder
+and run the diagnostic command below to see Python startup errors.
 
     runtime\python.exe -I -S -B -X utf8 app\start.py
 
-For a local interface test with synthetic data and no live lookups, close
-the app and run the following from that same folder.
+For the synthetic offline GUI test, close Rook and run
 
     runtime\python.exe -I -S -B -X utf8 tests\gui_smoke.py
 
-If a service is unavailable, check Source log. Use its public website,
-check provider permissions or wait for a rate limit to reset. Stop waiting
-does not recall a request already sent. Press Ctrl+N to start a new search
-session and Ctrl+L to go to Search. Esc switches to the floating owl.
+Source and license details are included in THIRD-PARTY.txt and app\vendor.

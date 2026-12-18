@@ -1,0 +1,474 @@
+[
+  {
+    "name": "Alabama county tax offices",
+    "aliases": [
+      "alabama",
+      "al"
+    ],
+    "url": "https://www.revenue.alabama.gov/faqs/where-can-i-find-information-about-my-property-and-how-much-tax-i-owe/",
+    "note": "Follow the county tax office list for parcel records and local tax accounts."
+  },
+  {
+    "name": "Alaska Recorder’s Office",
+    "aliases": [
+      "alaska",
+      "ak"
+    ],
+    "url": "https://dnr.alaska.gov/ssd/recoff/",
+    "note": "Search recorded documents by recording district. Use a borough or city assessor for property values."
+  },
+  {
+    "name": "Arizona Department of Revenue",
+    "aliases": [
+      "arizona",
+      "az"
+    ],
+    "url": "https://azdor.gov/business/property-tax",
+    "note": "Open the County Assessor PDF for the office responsible for a parcel’s valuation."
+  },
+  {
+    "name": "Arkansas county directory",
+    "aliases": [
+      "arkansas",
+      "ar"
+    ],
+    "url": "https://www.arcounties.org/counties/",
+    "note": "Use County Search to find the local assessor for parcel records or the circuit clerk for deeds."
+  },
+  {
+    "name": "California county property contacts",
+    "aliases": [
+      "california",
+      "ca"
+    ],
+    "url": "https://boe.ca.gov/PropTaxes/CountyContacts.htm",
+    "note": "Select the county assessor for parcel details or the tax collector for bills."
+  },
+  {
+    "name": "Colorado assessors’ association",
+    "aliases": [
+      "colorado",
+      "co"
+    ],
+    "url": "https://e-caa.com/",
+    "note": "Choose County Information, then Colorado Assessors, to find the local property office."
+  },
+  {
+    "name": "Connecticut parcel and assessment data",
+    "aliases": [
+      "connecticut",
+      "ct"
+    ],
+    "url": "https://portal.ct.gov/datapolicy/gis-office/parcel-and-cama",
+    "note": "Use the state GIS parcel resources to locate a lot. Check the town assessor for the current assessment."
+  },
+  {
+    "name": "Delaware local government directory",
+    "aliases": [
+      "delaware",
+      "de"
+    ],
+    "url": "https://delaware.gov/guides/your-government/",
+    "note": "Under Local Government, pick New Castle, Kent or Sussex and look for the county parcel search."
+  },
+  {
+    "name": "District of Columbia real property tax database",
+    "aliases": [
+      "district of columbia",
+      "washington dc",
+      "washington d.c.",
+      "dc"
+    ],
+    "url": "https://otr.cfo.dc.gov/page/real-property-tax-database-search",
+    "note": "Open the real property search for assessed values and property details in the District."
+  },
+  {
+    "name": "Florida property appraisers",
+    "aliases": [
+      "florida",
+      "fl"
+    ],
+    "url": "https://floridarevenue.com/property/Pages/LocalOfficials.aspx",
+    "note": "Choose the county under Property Appraisers for parcel details. Tax Collectors covers bills and payments."
+  },
+  {
+    "name": "Georgia property records online",
+    "aliases": [
+      "georgia",
+      "ga"
+    ],
+    "url": "https://dor.georgia.gov/property-records-online",
+    "note": "Select the county for its local property search. Available fields vary by county."
+  },
+  {
+    "name": "Hawaii county government links",
+    "aliases": [
+      "hawaii",
+      "hi",
+      "hawaiʻi"
+    ],
+    "url": "https://cca.hawaii.gov/reb/main_consumer-hawaii-links-and-contacts/",
+    "note": "Under County Government, choose the island’s county and look for Real Property Assessment. Use the tax map key if known."
+  },
+  {
+    "name": "Idaho county tax contacts",
+    "aliases": [
+      "idaho",
+      "id"
+    ],
+    "url": "https://tax.idaho.gov/contact-us/contact-property-tax/",
+    "note": "Select the assessor for property details or the treasurer for tax payments."
+  },
+  {
+    "name": "Illinois parcel records guide",
+    "aliases": [
+      "illinois",
+      "il"
+    ],
+    "url": "https://tax.illinois.gov/questionsandanswers/answer.700.html",
+    "note": "The local assessment office keeps the property record card. Ask for the parcel number and current assessment."
+  },
+  {
+    "name": "Indiana sales disclosure search",
+    "aliases": [
+      "indiana",
+      "in"
+    ],
+    "url": "https://faqs.in.gov/hc/en-us/articles/115005067167-Where-can-I-find-out-how-much-homes-have-sold-for-in-my-area",
+    "note": "Follow the sales disclosure search link and use the address and year. Some county submissions may be missing."
+  },
+  {
+    "name": "Iowa assessor map",
+    "aliases": [
+      "iowa",
+      "ia"
+    ],
+    "url": "https://www.iowa-assessors.org/pview.aspx?catid=0&id=21484",
+    "note": "Use Assessors of Iowa to identify the city or county assessor and check its local property records."
+  },
+  {
+    "name": "Kansas county appraisers",
+    "aliases": [
+      "kansas",
+      "ks"
+    ],
+    "url": "https://www.kscaa.net/county-appraisers-2/county-appraisers/",
+    "note": "Find the county appraiser in the association directory and request the parcel record or valuation."
+  },
+  {
+    "name": "Kentucky local property officials",
+    "aliases": [
+      "kentucky",
+      "ky"
+    ],
+    "url": "https://revenue.ky.gov/Property/Pages/ContactYourLocalOfficials.aspx",
+    "note": "Use the Property Valuation Administrator directory for assessments and the county clerk for deeds."
+  },
+  {
+    "name": "Louisiana parish assessors",
+    "aliases": [
+      "louisiana",
+      "la"
+    ],
+    "url": "https://www.louisianaassessors.org/",
+    "note": "Use the Louisiana Assessors’ Association map to locate the assessor for the property’s parish."
+  },
+  {
+    "name": "Maine GeoLibrary",
+    "aliases": [
+      "maine",
+      "me"
+    ],
+    "url": "https://www.maine.gov/geolib/",
+    "note": "Open the Parcel Viewer for town and unorganized territory data. Coverage depends on local submissions."
+  },
+  {
+    "name": "Maryland real property search guide",
+    "aliases": [
+      "maryland",
+      "md"
+    ],
+    "url": "https://dat.maryland.gov/realproperty/pages/finding-your-property-information-online.aspx",
+    "note": "Follow the state property search link and select the county or Baltimore City before entering the address or account number."
+  },
+  {
+    "name": "Massachusetts interactive property map",
+    "aliases": [
+      "massachusetts",
+      "ma"
+    ],
+    "url": "https://www.mass.gov/info-details/massachusetts-interactive-property-map",
+    "note": "Locate the parcel on the statewide map and check the city or town assessor for recent changes."
+  },
+  {
+    "name": "Michigan registers of deeds",
+    "aliases": [
+      "michigan",
+      "mi"
+    ],
+    "url": "https://www.michigan.gov/taxes/collections/register-of-deeds",
+    "note": "Choose the county register of deeds for the recorded document index. A local assessor handles valuations."
+  },
+  {
+    "name": "Minnesota recorder directory",
+    "aliases": [
+      "minnesota",
+      "mn"
+    ],
+    "url": "https://www.mncounty.org/search/custom.asp?id=6444",
+    "note": "Search by county, city or postal code for the recording office that keeps the deed index."
+  },
+  {
+    "name": "Mississippi county offices",
+    "aliases": [
+      "mississippi",
+      "ms"
+    ],
+    "url": "https://www.sos.ms.gov/sites/default/files/publications/County%20Offices%20and%20Directory_2026.pdf",
+    "note": "Find the county in the state directory PDF. Consult the tax assessor for parcels or the chancery clerk for deeds."
+  },
+  {
+    "name": "Missouri assessor directory",
+    "aliases": [
+      "missouri",
+      "mo"
+    ],
+    "url": "https://stc.mo.gov/wp-content/uploads/sites/5/2026/11/Assessors.pdf",
+    "note": "Find the county or St. Louis city in the State Tax Commission PDF and contact the assessor for parcel records."
+  },
+  {
+    "name": "Montana Property.mt.gov",
+    "aliases": [
+      "montana",
+      "mt"
+    ],
+    "url": "https://svc.mt.gov/dor/oriondataportal/Public/PropertyMTGov/Home.aspx",
+    "note": "Choose the real property search for land and buildings. Personal property is indexed separately."
+  },
+  {
+    "name": "Nebraska county parcel searches",
+    "aliases": [
+      "nebraska",
+      "ne"
+    ],
+    "url": "https://revenue.nebraska.gov/property-assessment-county-contact-information-parcel-search",
+    "note": "Select the county’s parcel search or contact the assessor listed beside it."
+  },
+  {
+    "name": "Nevada county assessors map",
+    "aliases": [
+      "nevada",
+      "nv"
+    ],
+    "url": "https://tax.nv.gov/wp-content/uploads/2024/04/Nevada_County_Assessors_Map.pdf",
+    "note": "Find the county on the Department of Taxation PDF and contact its assessor for a parcel lookup."
+  },
+  {
+    "name": "New Hampshire county deed registries",
+    "aliases": [
+      "new hampshire",
+      "nh"
+    ],
+    "url": "https://www.nhdeeds.org/",
+    "note": "Choose the county registry for recorded documents. Check the town or city assessor for tax values."
+  },
+  {
+    "name": "New Jersey property tax lists",
+    "aliases": [
+      "new jersey",
+      "nj"
+    ],
+    "url": "https://nj.gov/transparency/property/",
+    "note": "Search the annual assessment file. Transfers after the filing date may be missing."
+  },
+  {
+    "name": "New Mexico county clerks",
+    "aliases": [
+      "new mexico",
+      "nm"
+    ],
+    "url": "https://www.sos.nm.gov/voting-and-elections/county-clerk-information/",
+    "note": "Use the county clerk directory to locate the deed index. Ask the county assessor for parcel values."
+  },
+  {
+    "name": "New York municipal data portal",
+    "aliases": [
+      "new york",
+      "ny"
+    ],
+    "url": "https://www.tax.ny.gov/pit/property/munidataportal.htm",
+    "note": "Choose Municipal Profiles for assessment contacts or Sales Web for sales information."
+  },
+  {
+    "name": "North Carolina OneMap parcels",
+    "aliases": [
+      "north carolina",
+      "nc"
+    ],
+    "url": "https://www.nconemap.gov/pages/parcels",
+    "note": "Use the statewide parcel layer to identify the lot. Confirm current records with the county."
+  },
+  {
+    "name": "North Dakota parcel viewer",
+    "aliases": [
+      "north dakota",
+      "nd"
+    ],
+    "url": "https://www.gis.nd.gov/news/new-north-dakota-parcel-viewer",
+    "note": "Follow the state GIS link to the Parcel Viewer. Check the county for recent parcel changes."
+  },
+  {
+    "name": "Ohio county auditors",
+    "aliases": [
+      "ohio",
+      "oh"
+    ],
+    "url": "https://caao.org/auditors-directory/",
+    "note": "Find the county auditor’s property search for parcel and valuation information."
+  },
+  {
+    "name": "Oklahoma county assessors",
+    "aliases": [
+      "oklahoma",
+      "ok"
+    ],
+    "url": "https://oklahoma.gov/tax/ad-valorem/county-assessors.html",
+    "note": "Choose the county assessor for the parcel record and assessed value."
+  },
+  {
+    "name": "Oregon county tax offices",
+    "aliases": [
+      "oregon",
+      "or"
+    ],
+    "url": "https://www.oregon.gov/dor/programs/property/Pages/county-contact.aspx",
+    "note": "Find the county’s assessment and taxation office for parcel details and local tax records."
+  },
+  {
+    "name": "Pennsylvania recorders of deeds",
+    "aliases": [
+      "pennsylvania",
+      "pa"
+    ],
+    "url": "https://padeeds.com/",
+    "note": "Select County Officials to locate a county’s recording office and check its deed index."
+  },
+  {
+    "name": "Rhode Island land and tax records",
+    "aliases": [
+      "rhode island",
+      "ri"
+    ],
+    "url": "https://www.ri.gov/towns/landtaxdata/",
+    "note": "Choose the city or town, then Land Records or Tax Assessments where offered."
+  },
+  {
+    "name": "South Carolina county directory",
+    "aliases": [
+      "south carolina",
+      "sc"
+    ],
+    "url": "https://www.sccounties.org/county-information",
+    "note": "Open County Directory Pages, choose the county and locate the assessor or register of deeds."
+  },
+  {
+    "name": "South Dakota directors of equalization",
+    "aliases": [
+      "south dakota",
+      "sd"
+    ],
+    "url": "https://dor.sd.gov/government/director-of-equalization/contact-county-directors-of-equalization/",
+    "note": "Find the county director of equalization for parcel identification and assessed values."
+  },
+  {
+    "name": "Tennessee property assessment data",
+    "aliases": [
+      "tennessee",
+      "tn"
+    ],
+    "url": "https://assessment.cot.tn.gov/tpad",
+    "note": "Choose the county, then search by address or parcel ID. Some counties use separate sites."
+  },
+  {
+    "name": "Texas appraisal district directory",
+    "aliases": [
+      "texas",
+      "tx"
+    ],
+    "url": "https://comptroller.texas.gov/taxes/property-tax/county-directory/",
+    "note": "Choose the county and open the appraisal district for parcels or the tax office for bills."
+  },
+  {
+    "name": "Utah parcel map",
+    "aliases": [
+      "utah",
+      "ut"
+    ],
+    "url": "https://parcels.utah.gov/",
+    "note": "Locate the lot in the state parcel map. Confirm the latest assessment with the county."
+  },
+  {
+    "name": "Vermont parcel program",
+    "aliases": [
+      "vermont",
+      "vt"
+    ],
+    "url": "https://vcgi.vermont.gov/resources/frequently-asked-questions/parcel-program-faqs",
+    "note": "Open the Vermont Parcel Viewer and check the town’s data year before relying on the assessment."
+  },
+  {
+    "name": "Virginia local government directory",
+    "aliases": [
+      "virginia",
+      "va"
+    ],
+    "url": "https://www.virginia.gov/local-government/",
+    "note": "Choose the county or independent city and locate its real estate assessor or commissioner of the revenue."
+  },
+  {
+    "name": "Washington assessors and treasurers",
+    "aliases": [
+      "washington",
+      "wa"
+    ],
+    "url": "https://dor.wa.gov/taxes-rates/property-tax/county-assessor-and-treasurer-websites",
+    "note": "Select the county assessor for property details or the treasurer for tax records."
+  },
+  {
+    "name": "West Virginia property viewer",
+    "aliases": [
+      "west virginia",
+      "wv"
+    ],
+    "url": "https://www.mapwv.gov/parcel/",
+    "note": "Use Parcel Search or the property map to locate the lot and confirm its county."
+  },
+  {
+    "name": "Wisconsin statewide parcel map",
+    "aliases": [
+      "wisconsin",
+      "wi"
+    ],
+    "url": "https://maps.sco.wisc.edu/Parcels/",
+    "note": "Locate a parcel on the map and confirm recent changes with the local assessor."
+  },
+  {
+    "name": "Wyoming assessor contacts",
+    "aliases": [
+      "wyoming",
+      "wy"
+    ],
+    "url": "https://wyo-prop-div.wyo.gov/contacts/assessor-contacts",
+    "note": "Select the county website or contact the listed assessor for property data."
+  },
+  {
+    "name": "United States local governments",
+    "aliases": [
+      "united states",
+      "usa",
+      "us"
+    ],
+    "url": "https://www.usa.gov/local-governments",
+    "note": "Select a state and locate the county or municipality. Ask the assessor for parcel data and the recording office for deeds."
+  }
+]

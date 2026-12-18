@@ -4,28 +4,46 @@
 #include <windows.h>
 #include <wchar.h>
 
-/* A fixed-path launcher. No shell, installer, elevation or command line passthrough. */
+#define CAPACITY 32768
+
+static int is_file(const wchar_t *path) {
+    DWORD attrs = GetFileAttributesW(path);
+    return attrs != INVALID_FILE_ATTRIBUTES && !(attrs & FILE_ATTRIBUTE_DIRECTORY);
+}
+
+/* The only launch target is the adjacent bundled Python and app/start.py.
+   No shell, installer, elevation or arguments from the caller. */
 int WINAPI WinMain(HINSTANCE h, HINSTANCE prev, LPSTR cmd, int show) {
-    static wchar_t dir[32768], exe[32768], script[32768], args[32768];
-    DWORD n=GetModuleFileNameW(NULL, dir, 32768);
-    if(!n || n>16000 || !wcsrchr(dir, L'\\')) goto error;
-    *wcsrchr(dir,L'\\')=0;
-    swprintf(exe,32768,L"%ls\\runtime\\pythonw.exe",dir);
-    swprintf(script,32768,L"%ls\\app\\start.py",dir);
-    swprintf(args,32768,L"\"%ls\" -I -S -B -X utf8 \"%ls\"",exe,script);
-    if(GetFileAttributesW(script)==INVALID_FILE_ATTRIBUTES) goto error;
-    STARTUPINFOW si={0}; si.cb=sizeof(si);
-    PROCESS_INFORMATION pi={0};
-    if(!CreateProcessW(exe,args,NULL,NULL,FALSE,0,NULL,dir,&si,&pi)) goto error;
+    static wchar_t dir[CAPACITY], exe[CAPACITY], script[CAPACITY], args[CAPACITY];
+    STARTUPINFOW si = {0};
+    PROCESS_INFORMATION pi = {0};
+    DWORD rc = 1;
+    DWORD n = GetModuleFileNameW(NULL, dir, CAPACITY);
+    if (!n || n >= CAPACITY) goto error;
+    wchar_t *separator = wcsrchr(dir, L'\\');
+    if (!separator) goto error;
+    separator[1] = 0;  /* Keep the slash, including when launched from a drive root. */
+    int a = swprintf(exe, CAPACITY, L"%lsruntime\\pythonw.exe", dir);
+    int b = swprintf(script, CAPACITY, L"%lsapp\\start.py", dir);
+    if (a <= 0 || a >= CAPACITY || b <= 0 || b >= CAPACITY) goto error;
+    if (!is_file(exe) || !is_file(script)) goto error;
+    int len = swprintf(args, CAPACITY, L"\"%ls\" -I -S -B -X utf8 \"%ls\"", exe, script);
+    if (len <= 0 || len >= CAPACITY) goto error;
+
+    si.cb = sizeof(si);
+    if (!CreateProcessW(exe, args, NULL, NULL, FALSE, 0, NULL, dir, &si, &pi)) goto error;
     CloseHandle(pi.hThread);
-    WaitForSingleObject(pi.hProcess,INFINITE);
-    DWORD rc=0;
-    GetExitCodeProcess(pi.hProcess,&rc);
+    if (WaitForSingleObject(pi.hProcess, INFINITE) == WAIT_OBJECT_0)
+        GetExitCodeProcess(pi.hProcess, &rc);
     CloseHandle(pi.hProcess);
-    if(rc && rc!=2)
-        MessageBoxW(NULL,L"TraceWorks stopped unexpectedly. Extract the whole ZIP and run Scout again. See START HERE.txt for the diagnostic steps.",L"TraceWorks",MB_OK|MB_ICONERROR);
-    return rc;
+    if (rc && rc != 2)
+        MessageBoxW(NULL, L"Rook stopped unexpectedly. See START HERE.txt for diagnostic steps.",
+                    L"Rook", MB_OK | MB_ICONERROR);
+    return (int)rc;
+
 error:
-    MessageBoxW(NULL,L"TraceWorks needs the app and runtime folders beside it. Use Extract All on the ZIP, then open TraceWorks.exe in the extracted folder.",L"TraceWorks",MB_OK|MB_ICONERROR);
+    MessageBoxW(NULL, L"Rook could not open its bundled files. Use Extract All to unpack the entire "
+                       L"ZIP into a short local folder. Keep app and runtime beside Rook.exe, "
+                       L"then open Rook.exe from that folder.", L"Rook", MB_OK | MB_ICONERROR);
     return 1;
 }

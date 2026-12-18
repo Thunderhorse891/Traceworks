@@ -37,9 +37,9 @@ FILES = {
     "README.md": (5203, "de8ec91bf63c5f4c0e20751c227b2d049953e1cab5f8d5d44211c59a44795bdd"),
 }
 ICONS = {
-    "owl.ico": "55e98f4925ad14f248f8587841cee51ce77b1afd007fbaa8e5f2dba31884feff",
-    "owl.png": "6f1954375740f0f50687aefa9fd884976c9a1bb3175b52fffd76966095f3392e",
-    "small.png": "8de65649ca8af5df24c8a06973f5c26ec7f3a040338647b4a2088ee0aedb7e4d",
+    "rook.ico": "9b8293a56c6797516a6b952ea406333c594a63c597df898e0118ed3b3ff6a7d1",
+    "rook.png": "b644ec5f6542afd79d144dc3dc9eccbbb070365c88488dd2b3e44cc80b383010",
+    "small.png": "ad096b1affd4500c76c055d5fb81c533df9c98ce5b8029d56943b738477c2bcb",
 }
 # PyPI ziglang wheels, pinned exactly. The wheel is unpacked as data, never installed.
 WHEELS = {
@@ -73,7 +73,7 @@ def digest(path):
 
 def fetch(dest, url, size, expected):
     print("Fetching", dest.name, flush=True)
-    request = Request(url, headers={"User-Agent": "TraceWorks-build/1"})
+    request = Request(url, headers={"User-Agent": "Rook-build/1"})
     with urlopen(request, timeout=100) as stream, dest.open("xb") as out:
         if not stream.geturl().startswith("https://"):
             raise ValueError("Refusing insecure redirect")
@@ -147,18 +147,23 @@ def launch_build(tmp, override):
     if run("version") != "0.14.1":
         raise ValueError("Zig 0.14.1 is required")
     print("Compiling the Windows x64 launcher", flush=True)
-    res = str(tmp / "scout.res")
-    run("rc", "-I", ".", "--", "scout.rc", res)
-    exe = tmp / "TraceWorks.exe"
+    res = str(tmp / "rook.res")
+    run("rc", "-I", ".", "--", "rook.rc", res)
+    exe = tmp / "Rook.exe"
     run("cc", "-target", "x86_64-windows-gnu", "-std=c11", "-O2", "-s", "-Wl,--subsystem,windows",
         "launcher.c", res, "-luser32", "-o", str(exe))
     with exe.open("rb") as f:
         if f.read(2) != b"MZ":
             raise ValueError("Invalid launcher")
         f.seek(60)
-        f.seek(int.from_bytes(f.read(4), "little"))
+        header = int.from_bytes(f.read(4), "little")
+        f.seek(header)
         if f.read(6) != b"PE\x00\x00\x64\x86":
             raise ValueError("Expected a Windows x64 executable")
+        # PE signature and COFF header precede the optional PE32+ header.
+        f.seek(header + 24 + 68)
+        if int.from_bytes(f.read(2), "little") != 2:
+            raise ValueError("Expected the Windows GUI subsystem")
 
 
 def manifest(folder):
@@ -177,13 +182,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--assets-only", action="store_true", help="Build runtime and model only")
-    group.add_argument("--launcher-only", action="store_true", help="Build TraceWorks.exe only")
+    group.add_argument("--launcher-only", action="store_true", help="Build Rook.exe only")
     parser.add_argument("--zig", type=Path, help="Use a trusted local Zig 0.14.1 instead of the pinned download")
     args = parser.parse_args()
     for name, expected in ICONS.items():
         if digest(ROOT / "app" / name) != expected:
             raise ValueError(f"Checked-in icon does not match {name}")
-    with tempfile.TemporaryDirectory(dir=ROOT, prefix=".tw-") as staging:
+    with tempfile.TemporaryDirectory(dir=ROOT, prefix=".rook-") as staging:
         tmp = Path(staging)
         dirs = []
         if not args.launcher_only:
@@ -199,7 +204,7 @@ def main():
             if not dest.exists():
                 source.rename(dest)
         if not args.assets_only:
-            (tmp / "TraceWorks.exe").replace(ROOT / "TraceWorks.exe")
+            (tmp / "Rook.exe").replace(ROOT / "Rook.exe")
     print("Build complete in", ROOT)
 
 

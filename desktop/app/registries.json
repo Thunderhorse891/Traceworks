@@ -1,0 +1,525 @@
+[
+  {
+    "name": "Northern Ireland · Land & Property Services",
+    "aliases": [
+      "northern ireland",
+      "belfast"
+    ],
+    "url": "https://www.nidirect.gov.uk/articles/searching-land-registry",
+    "note": "Ask Land & Property Services about a Land Registry search and the fees for copies."
+  },
+  {
+    "name": "Scotland · ScotLIS",
+    "aliases": [
+      "scotland",
+      "edinburgh",
+      "glasgow"
+    ],
+    "url": "https://scotlis.ros.gov.uk/search",
+    "note": "Search by postcode or title number. There is a fee for a title sheet or plan."
+  },
+  {
+    "name": "England and Wales · HM Land Registry",
+    "aliases": [
+      "england",
+      "wales",
+      "london",
+      "uk",
+      "u.k.",
+      "united kingdom"
+    ],
+    "url": "https://www.gov.uk/search-property-information-land-registry",
+    "note": "For England and Wales, search by postcode or address. The property summary is free. Registers and plans cost extra."
+  },
+  {
+    "name": "Ireland · Tailte Éireann",
+    "aliases": [
+      "republic of ireland",
+      "ireland",
+      "éire",
+      "eire"
+    ],
+    "url": "https://tailte.ie/services/property-registration/",
+    "note": "Use Landdirect’s free map to find a folio number. Viewing the folio or plan costs extra."
+  },
+  {
+    "name": "France · Impôts",
+    "aliases": [
+      "france",
+      "french republic"
+    ],
+    "url": "https://www.impots.gouv.fr/particulier/questions/puis-je-connaitre-le-nom-et-les-coordonnees-du-proprietaire-dun-bien",
+    "note": "Use the property location to identify the service de publicité foncière and the correct request form. Detailed records carry fees."
+  },
+  {
+    "name": "Spain · Registro de la Propiedad",
+    "aliases": [
+      "spain",
+      "españa",
+      "espana"
+    ],
+    "url": "https://sede.registradores.org/site/propiedad?lang=es",
+    "note": "Request a nota simple for the property. Expect a fee and a question about your legitimate interest."
+  },
+  {
+    "name": "Netherlands · Kadaster",
+    "aliases": [
+      "netherlands",
+      "nederland",
+      "holland"
+    ],
+    "url": "https://www.kadaster.nl/producten/woning/eigendomsinformatie",
+    "note": "Order Eigendomsinformatie for the address or parcel. A fee applies."
+  },
+  {
+    "name": "Germany · Bundesportal",
+    "aliases": [
+      "germany",
+      "deutschland"
+    ],
+    "url": "https://verwaltung.bund.de/leistungsverzeichnis/de/leistung/99043008080000",
+    "note": "Select the property’s region to check local requirements for Grundbuch access. Eligibility rules apply."
+  },
+  {
+    "name": "European e-Justice · Land registers",
+    "aliases": [
+      "european union",
+      "eu",
+      "austria",
+      "belgium",
+      "bulgaria",
+      "croatia",
+      "cyprus",
+      "czech republic",
+      "czechia",
+      "denmark",
+      "estonia",
+      "finland",
+      "greece",
+      "hungary",
+      "italy",
+      "latvia",
+      "lithuania",
+      "luxembourg",
+      "malta",
+      "poland",
+      "portugal",
+      "romania",
+      "slovakia",
+      "slovenia",
+      "sweden"
+    ],
+    "url": "https://e-justice.europa.eu/topics/registers-business-insolvency-land/land-registers-eu-countries_en",
+    "note": "Select the country’s flag to find its land register, access conditions and fees."
+  },
+  {
+    "name": "Ontario · OnLand",
+    "aliases": [
+      "ontario",
+      "toronto",
+      "ottawa"
+    ],
+    "url": "https://www.onland.ca/ui/",
+    "note": "Select the land registry office and search property records. Parcel registers and copies carry fees."
+  },
+  {
+    "name": "British Columbia · LTSA",
+    "aliases": [
+      "british columbia",
+      "bc",
+      "b.c."
+    ],
+    "url": "https://ltsa.ca/property-owners/how-can-i/search-for-a-title/",
+    "note": "Find the parcel identifier (PID), then order a title search through LTSA. Fees apply."
+  },
+  {
+    "name": "Alberta · Land Titles",
+    "aliases": [
+      "alberta",
+      "calgary",
+      "edmonton"
+    ],
+    "url": "https://www.alberta.ca/find-land-titles-documents-plans",
+    "note": "Use ARLO with the plan, block and lot or SPIN2 for other title searches. Fees apply."
+  },
+  {
+    "name": "Québec · Registre foncier",
+    "aliases": [
+      "québec",
+      "quebec",
+      "montréal",
+      "montreal"
+    ],
+    "url": "https://www.quebec.ca/habitation-territoire/information-fonciere/registre-foncier",
+    "note": "Check the lot number, then follow the Registre foncier instructions for the property index and document fees."
+  },
+  {
+    "name": "Nova Scotia · Property Online",
+    "aliases": [
+      "nova scotia",
+      "halifax"
+    ],
+    "url": "https://www.novascotia.ca/programs-and-services/property-online",
+    "note": "Property Online offers land records to subscribers. Check the provincial guide for access options."
+  },
+  {
+    "name": "Yucatán · Registro Público de la Propiedad",
+    "aliases": [
+      "yucatán",
+      "yucatan"
+    ],
+    "url": "https://srvshyweb.yucatan.gob.mx/cgi-bin/wspd_cgi.sh/WService%3Dwsrpp/pweb_ayudarpp.r?opcion=NADA",
+    "note": "In Yucatán, select the property or enter its registration details. Follow the state guide to request a certificate."
+  },
+  {
+    "name": "Sinaloa · Registro Público de la Propiedad",
+    "aliases": [
+      "sinaloa"
+    ],
+    "url": "https://atencionciudadana.sinaloa.gob.mx/wp-content/uploads/2024/10/Certificado-de-libertad-de-gravamen.pdf",
+    "note": "See the state’s PDF instructions for a certificado de libertad de gravamen. The application requires proof of payment."
+  },
+  {
+    "name": "Jalisco · Registro Público de la Propiedad",
+    "aliases": [
+      "jalisco",
+      "guadalajara"
+    ],
+    "url": "https://erpp.jalisco.gob.mx/",
+    "note": "Use the state registry portal to track a filing by prelación. Other services may require an account."
+  },
+  {
+    "name": "Jamaica · National Land Agency",
+    "aliases": [
+      "jamaica"
+    ],
+    "url": "https://elandjamaica.nla.gov.jm/elandjamaica/products.aspx",
+    "note": "Search the eLandjamaica map for free. Viewing scanned records requires an account and payment."
+  },
+  {
+    "name": "Trinidad and Tobago · Registrar General",
+    "aliases": [
+      "trinidad and tobago",
+      "trinidad & tobago",
+      "tobago",
+      "port of spain"
+    ],
+    "url": "https://mlla.gov.tt/registrar-general",
+    "note": "Choose Land Property Search for PBRS access to deeds, mortgages and title certificates."
+  },
+  {
+    "name": "Costa Rica · Registro Nacional",
+    "aliases": [
+      "costa rica"
+    ],
+    "url": "https://www.rnpdigital.com/",
+    "note": "Open Consultas y Certificaciones and select the real estate register. Check fees for certified copies."
+  },
+  {
+    "name": "Brazil · RI Digital",
+    "aliases": [
+      "brazil",
+      "brasil"
+    ],
+    "url": "https://ridigital.org.br/",
+    "note": "Select Certidão Digital to request an official property certificate from the relevant registry office. Check the fee before ordering."
+  },
+  {
+    "name": "Buenos Aires City · Registro de la Propiedad",
+    "aliases": [
+      "buenos aires city",
+      "ciudad autónoma de buenos aires",
+      "ciudad autonoma de buenos aires",
+      "caba",
+      "argentina"
+    ],
+    "url": "https://www.argentina.gob.ar/node/36939",
+    "note": "For Buenos Aires City, use the matrícula to request Informe Nº 1 for title and encumbrances. The guide also links to provincial registries."
+  },
+  {
+    "name": "Colombia · Superintendencia de Notariado y Registro",
+    "aliases": [
+      "colombia",
+      "bogotá",
+      "bogota"
+    ],
+    "url": "https://certificados.supernotariado.gov.co/certificado/inicio.snr",
+    "note": "Use the matrícula inmobiliaria to order a certificado de tradición y libertad. A fee applies."
+  },
+  {
+    "name": "Santiago · Conservador de Bienes Raíces",
+    "aliases": [
+      "santiago de chile",
+      "santiago, chile",
+      "chile"
+    ],
+    "url": "https://conservador.cl/portal/copia_dominio_vigente",
+    "note": "For properties in the Santiago registry district, request a copia de inscripción con vigencia. Elsewhere use the local conservador."
+  },
+  {
+    "name": "Peru · SUNARP",
+    "aliases": [
+      "perú",
+      "peru"
+    ],
+    "url": "https://www.gob.pe/50685-consultar-gratis-partidas-registrales",
+    "note": "Use the free viewing service with the registry office and partida number. A preview is not a certified copy."
+  },
+  {
+    "name": "South Africa · Deeds Registry",
+    "aliases": [
+      "south africa",
+      "cape town",
+      "johannesburg"
+    ],
+    "url": "https://www.gov.za/services/services-residents/place-live/get-deeds-registry-information",
+    "note": "Identify the property by its erf and township or farm details, then request a paid deeds search."
+  },
+  {
+    "name": "Kenya · State Department for Lands",
+    "aliases": [
+      "kenya",
+      "nairobi"
+    ],
+    "url": "https://lands.go.ke/issuance-search-certificate",
+    "note": "Request an official search certificate. The application requires identification, a PIN certificate and a fee."
+  },
+  {
+    "name": "Maharashtra · Bhumi Abhilekh",
+    "aliases": [
+      "maharashtra",
+      "mumbai",
+      "pune"
+    ],
+    "url": "https://bhumiabhilekh.maharashtra.gov.in/Services/View712",
+    "note": "Use the state land portal for a 7/12 extract where available. Check whether the parcel needs an urban property card instead."
+  },
+  {
+    "name": "Singapore · Land Authority",
+    "aliases": [
+      "singapore"
+    ],
+    "url": "https://www.sla.gov.sg/regulatory/property-ownership/land-titles-search/",
+    "note": "Follow the INLIS instructions for a title search. For unregistered land start with Lot Particulars."
+  },
+  {
+    "name": "Hong Kong · Land Registry",
+    "aliases": [
+      "hong kong",
+      "hongkong"
+    ],
+    "url": "https://www.landreg.gov.hk/en/services/services_b_2.htm",
+    "note": "Use IRIS Online Services to search the land register or order a document. Search and copy fees apply."
+  },
+  {
+    "name": "Japan · Ministry of Justice",
+    "aliases": [
+      "japan",
+      "日本",
+      "tokyo",
+      "osaka"
+    ],
+    "url": "https://www.touki-kyoutaku-online.moj.go.jp/",
+    "note": "Choose 不動産登記 to request a land or building registration certificate through the Ministry’s online service."
+  },
+  {
+    "name": "Philippines · Land Registration Authority",
+    "aliases": [
+      "philippines",
+      "manila"
+    ],
+    "url": "https://lra.gov.ph/frequently-asked-questions/",
+    "note": "Follow the guide for a Certified True Copy of Title. Have the title number and relevant Registry of Deeds ready."
+  },
+  {
+    "name": "Dubai · Land Department",
+    "aliases": [
+      "dubai"
+    ],
+    "url": "https://dubailand.gov.ae/en/eservices/verify-title-deed-overview/",
+    "note": "Use the details printed on an existing Dubai title deed to check its authenticity. This service only verifies deeds."
+  },
+  {
+    "name": "Victoria · Land Use Victoria",
+    "aliases": [
+      "victoria, australia",
+      "victoria australia",
+      "melbourne",
+      "vic",
+      "victoria"
+    ],
+    "url": "https://www.land.vic.gov.au/land-registration/for-individuals/property-and-land-titles-information",
+    "note": "Use the state guide to order a title search through LANDATA or an authorised provider. A fee applies."
+  },
+  {
+    "name": "Queensland · Titles Queensland",
+    "aliases": [
+      "queensland",
+      "qld",
+      "brisbane"
+    ],
+    "url": "https://search.titlesqld.com.au/",
+    "note": "Search by address or lot and plan, then check the cost of a current title search."
+  },
+  {
+    "name": "Western Australia · Landgate",
+    "aliases": [
+      "western australia",
+      "perth"
+    ],
+    "url": "https://www.landgate.wa.gov.au/land-and-property/property-ownership/about-certificates-of-title/certificate-of-title/",
+    "note": "Locate the parcel by address or land description to order a copy of the Certificate of Title. Fees apply."
+  },
+  {
+    "name": "New South Wales · Registrar General",
+    "aliases": [
+      "new south wales",
+      "nsw",
+      "sydney"
+    ],
+    "url": "https://www.registrargeneral.nsw.gov.au/",
+    "note": "Follow Fees for Titling and Registry Services to NSW Land Registry Services for title records and charges."
+  },
+  {
+    "name": "New Zealand · LINZ",
+    "aliases": [
+      "new zealand",
+      "aotearoa",
+      "auckland"
+    ],
+    "url": "https://lrs.linz.govt.nz/",
+    "note": "Use Land Record Search to locate a property by address or title reference. Ordering the record costs extra."
+  },
+  {
+    "name": "Georgia · National Agency of Public Registry",
+    "aliases": [
+      "tbilisi",
+      "batumi",
+      "republic of georgia",
+      "country of georgia",
+      "georgia",
+      "საქართველო"
+    ],
+    "url": "https://napr.gov.ge/en/page/fees-and-terms/informational-services-fee",
+    "note": "In the country of Georgia, request a property extract from the National Agency of Public Registry. English copies cost extra."
+  },
+  {
+    "name": "Manitoba · Teranet",
+    "aliases": [
+      "manitoba",
+      "winnipeg"
+    ],
+    "url": "https://teranetmanitoba.ca/land-titles/",
+    "note": "Select Land Titles Online for a title or registered document search. Check fees before ordering."
+  },
+  {
+    "name": "Saskatchewan · ISC",
+    "aliases": [
+      "saskatchewan",
+      "saskatoon"
+    ],
+    "url": "https://www.saskregistries.ca/LandTitles/FindTitle/Search",
+    "note": "Use the title number or parcel information to find the appropriate registry search. Check the fee schedule."
+  },
+  {
+    "name": "New Brunswick · PLANET",
+    "aliases": [
+      "new brunswick",
+      "fredericton"
+    ],
+    "url": "https://www.gnb.ca/en/campaign/geonb/applications/planet.html",
+    "note": "Use PLANET to locate parcels on the map and review land titles, registered documents and plans. Check access terms."
+  },
+  {
+    "name": "Newfoundland and Labrador · CADO",
+    "aliases": [
+      "newfoundland and labrador",
+      "newfoundland",
+      "labrador"
+    ],
+    "url": "https://cado.eservices.gov.nl.ca/Deeds/DeedsMain.aspx",
+    "note": "Choose Basic Deeds Search for common fields or Advanced Deeds Search to combine criteria."
+  },
+  {
+    "name": "Prince Edward Island · Registrar of Deeds",
+    "aliases": [
+      "prince edward island",
+      "pei",
+      "charlottetown"
+    ],
+    "url": "https://www.princeedwardisland.ca/en/information/finance-and-affordability/registrar-of-deeds",
+    "note": "Use the registry office directory to plan a visit. The offices offer free public title research areas."
+  },
+  {
+    "name": "Yukon · Land Titles Office",
+    "aliases": [
+      "yukon",
+      "whitehorse"
+    ],
+    "url": "https://yukon.ca/sites/default/files/2026-02/jus-Search-Request-Form.pdf",
+    "note": "Use this PDF to request current or historical titles with a legal land description. Fees apply per title."
+  },
+  {
+    "name": "Canada · Canada Lands Survey System",
+    "aliases": [
+      "canada",
+      "canadian"
+    ],
+    "url": "https://clss.nrcan-rncan.gc.ca/mb-nc/en/index.html",
+    "note": "Include the province or territory for a title search. The federal map covers Canada Lands survey parcels and plans only."
+  },
+  {
+    "name": "South Australia · Land Services SA guide",
+    "aliases": [
+      "south australia",
+      "adelaide"
+    ],
+    "url": "https://lsc.sa.gov.au/handbook/ch23s08s01s03.php",
+    "note": "Follow the state guide to Land Services SA to order an electronic title search for a fee."
+  },
+  {
+    "name": "Northern Territory · Land Titles Office",
+    "aliases": [
+      "northern territory",
+      "darwin, australia"
+    ],
+    "url": "https://nt.gov.au/property/land-titles-office/search-for-a-land-title",
+    "note": "Follow the territory’s instructions for a paid search of registered titles and dealings."
+  },
+  {
+    "name": "Australian Capital Territory · ACTLIS",
+    "aliases": [
+      "australian capital territory",
+      "canberra"
+    ],
+    "url": "https://actlis.act.gov.au/titleSearch",
+    "note": "Choose Address, Title or Parcel Search. In an address search enter the street name without its type."
+  },
+  {
+    "name": "Tasmania · Land Titles Office",
+    "aliases": [
+      "tasmania",
+      "hobart"
+    ],
+    "url": "https://nre.tas.gov.au/land-tasmania/land-titles-office/general-information/the-register",
+    "note": "Review the state register guide and contact the Land Titles Office for the correct folio or plan."
+  },
+  {
+    "name": "Australia · National Library map guide",
+    "aliases": [
+      "australia",
+      "australian"
+    ],
+    "url": "https://www.library.gov.au/research/research-guides-0/australian-maps-family-historians",
+    "note": "Include the state or territory to find its title service. This guide covers historical property maps and early grants."
+  },
+  {
+    "name": "India · Department of Land Resources",
+    "aliases": [
+      "india",
+      "भारत"
+    ],
+    "url": "https://dilrmp.gov.in/dashboard",
+    "note": "Check Citizen services for online record availability by state or union territory. Request records from the state land office."
+  }
+]

@@ -1,111 +1,111 @@
-"""Run separately in a graphical session. No real index calls or desktop changes."""
+"""Run in a Tk session. Exercise the real chat window without querying a live service."""
 
+import os
 from pathlib import Path
-import json
 import sys
 import tempfile
+from threading import Event
 import time
-import tkinter as tk
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "app"))
-import desktop as d
-import research as r
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "app"))
+if sys.platform == "win32" and (ROOT / "runtime/tcl").exists():
+    os.environ["TCL_LIBRARY"] = str(ROOT / "runtime/tcl/tcl8.6")
+    os.environ["TK_LIBRARY"] = str(ROOT / "runtime/tcl/tk8.6")
+
+import tkinter as tk  # noqa: E402
+import desktop as d  # noqa: E402
+import research as r  # noqa: E402
 
 
-def all_widgets(root):
-    for child in root.winfo_children():
-        yield child
-        yield from all_widgets(child)
+def fixture(source, query):
+    assert query == "Example"
+    if source == "mastodon":
+        return r.Run(source, query, r.now(), "blocked", "Login screen", [])
+    row = dict(
+        title="Example", url="https://example.org/" + source, text="Example mention in Canada", date=""
+    )
+    return r.Run(source, query, r.now(), "found", "", [row])
 
 
-def press(parent, text):
-    next(w for w in all_widgets(parent) if isinstance(w, tk.Button) and w["text"] == text).invoke()
-    root.update()
-
-
-def simulate(s, q, key):
-    assert q == "Example"
-    results = [
-        dict(title="Example", url="https://example.org/" + s, text="Filing date 2024", date="", source=s)
-    ]
-    return r.Run(s, q, r.now(), "found", "1 returned", results, "a" * 64)
-
-
-def run():
+def exercise(root):
     app = d.App(root)
     errors = []
     root.report_callback_exception = lambda *e: errors.append(e)
     root.update()
-    app.q.set("@Example")
-    app.goal.set("Profiles and public mentions localOnly")
-    assert len(app.selected()) == 4
-    app.vars["stack"].set(False)
-    app.page("Records")
-    app.page("Search")
-    assert not app.vars["stack"].get()
-    with patch.object(r, "search", side_effect=simulate):
-        app.run()
-        start = time.time()
-        while app.pending and time.time() - start < 4:
+
+    def ask(q):
+        app.fill(q)
+        app.describe()
+        app.ask()
+        start = time.monotonic()
+        while app.busy and time.monotonic() - start < 4:
             root.update()
             time.sleep(0.01)
-    assert app.current == "Leads" and len(app.rows) == 3 and not app.pending
-    app.focus.set("what is the filing date?")
-    press(app.body, "Find passages")
-    press(app.body, "+ Add to brief")
-    app.page("Brief")
-    assert len(app.saved) == 1
-    press(app.body, "Edit note")
-    dialog = root.grab_current()
-    next(w for w in all_widgets(dialog) if isinstance(w, tk.Text)).insert("1.0", "Verify in source")
-    press(dialog, "Save")
-    with tempfile.TemporaryDirectory() as folder:
-        for ext in ["html", "json"]:
-            target = Path(folder) / ("review." + ext)
-            with patch.object(d.filedialog, "asksaveasfilename", return_value=str(target)):
-                app.export(ext == "json")
-            text = target.read_text(encoding="utf8")
-            assert (
-                "localOnly" not in text
-                and "Verify in source" in text
-                and "what is the filing date?" not in text
-            )
-            if ext == "json":
-                report = json.loads(text)
-                assert len(report["sources"]) == 1 and len(report["coverage"]) == 3
-                assert report["sources"][0]["confidence"] == "not_verified"
-    app.collapse()
+        root.update()
+        assert not app.busy and not errors, errors
+        return app.body.get("1.0", "end")
+
+    assert app.visible and app.pane.winfo_ismapped()
+    assert app.entry.winfo_width() > 200 and app.body.winfo_height() > 65
+    assert app.ai.ready == (ROOT / "app/model/model.safetensors").exists()
+    if (ROOT / "runtime").exists():
+        assert (ROOT / "runtime/pythonw.exe").is_file()
+        assert (ROOT / "app/start.py").is_file()
+        assert app.ai.ready
+    with patch.object(r, "search", side_effect=fixture) as calls:
+        app.fill("@Example")
+        app.describe()
+        assert "GitHub" in app.hint.get() and not calls.called
+        reply = ask("@Example")
+        assert "GitHub" in reply and "incomplete" in reply and "login screen" not in reply.lower(), (
+            reply
+        )
+        assert len(app.last.rows) == 3
+        assert "Canada" in ask("Which of those mention Canada?")
+        assert calls.call_count == 4
+        app.copy()
+        assert "example.org" in root.clipboard_get()
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "answer.txt"
+            with patch.object(d.filedialog, "asksaveasfilename", return_value=str(path)):
+                app.save()
+                assert "https://example.org" in path.read_text(encoding="utf-8")
+        assert "OnLand" in ask("Where do I check deeds in Ontario, Canada?")
+        assert "locally" in ask("Decode 849VCWC8+R9")
+        assert not app.last.rows
+        assert "public" in ask("test@example.org")
+        assert calls.call_count == 4
+    app.toggle(False)
     root.update()
-    assert app.icon.winfo_viewable() and not root.winfo_viewable()
-    app.show()
+    assert root.winfo_width() == 158 and not app.pane.winfo_ismapped()
+    app.toggle()
     root.update()
-    assert root.winfo_viewable()
-    with patch.object(d.messagebox, "askyesno", return_value=True):
+    assert root.winfo_width() == app.width and app.pane.winfo_ismapped()
+    gate = Event()
+
+    def wait(*args):
+        gate.wait(2)
+        return d.assistant.Reply("Obsolete reply")
+
+    with patch.object(d.assistant, "reply", side_effect=wait):
+        app.fill("help")
+        app.ask()
+        assert app.busy
         app.clear()
-    assert not app.saved and not app.rows
-    app.q.set("info@example.org")
-    assert app.mode == "Web only" and app.selected() == []
-    app.manual()
-    root.update()
-    dlg = root.grab_current()
-    entries = [w for w in all_widgets(dlg) if isinstance(w, tk.Entry)]
-    entries[0].insert(0, "Example")
-    entries[1].insert(0, "https://example.org/record")
-    press(dlg, "Save")
-    assert app.saved["https://example.org/record"]["source"] == "manual"
-    app.page("Search")
-    app.q.set("Company LLC")
-    with patch.object(d.messagebox, "askyesno", return_value=False):
-        assert not app.activate("Company LLC")
-        assert len(app.saved) == 1
+        gate.set()
+        root.after(150, root.quit)
+        root.mainloop()
+        assert not app.last and not app.busy
+        assert d.GREETING in app.body.get("1.0", "end")
     assert not errors, errors
-    print("GUI checks passed")
+    print("Rook GUI OK · chat, preview, links, cancellation, follow-ups, local lookup, copy and save")
 
 
 if __name__ == "__main__":
     root = tk.Tk()
     try:
-        run()
+        exercise(root)
     finally:
         root.destroy()

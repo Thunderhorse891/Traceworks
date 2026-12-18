@@ -21,17 +21,17 @@ def main():
         import tkinter
 
         win = tkinter.Tk()
-        win.scout = App(win)
+        win.rook = App(win)
         win.mainloop()
     except Exception as err:
         if sys.platform != "win32" or sys.stderr is not None:
             raise
         ctypes.windll.user32.MessageBoxW(
             None,
-            "Could not open Scout ("
+            "Could not open Rook ("
             + type(err).__name__
             + "). Extract the entire ZIP to a short folder and read START HERE.txt.",
-            "TraceWorks",
+            "Rook · TraceWorks",
             16,
         )
         sys.exit(2)
