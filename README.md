@@ -1,6 +1,6 @@
 # Rook · TraceWorks
 
-Rook is a portable Windows x64 research assistant. One floating raven opens a question box. Ask about a name, handle, company or property and get a short answer with source links. There is no payment integration, hosted search endpoint, browser extension or background monitoring service.
+Rook is a portable Windows x64 research assistant. One floating raven opens a question box. Ask about a name, handle, email, phone number, company or property and get a short answer with source links. There is no payment integration, hosted search endpoint, browser extension or background monitoring service.
 
 This is a separate desktop distribution branch. Replacing the hosted product with this branch would also remove its storefront and server functions. The static site here is a launch note only.
 
@@ -20,6 +20,16 @@ Extract the **entire** Windows release ZIP and open **Rook.exe** from the extrac
 | Map “Eiffel Tower, Paris, France” | Checks the location via Photon with OpenStreetMap attribution. |
 | Where do I find a deed in Ontario, Canada? | Selects the regional land title service from local metadata. |
 | Where are parcel records for Cook County, Illinois? | Shows a state resource and a county parcel catalog link when available. |
+
+## Find a public contact mention
+
+Enter a single email address or phone number, or ask “Find public mentions of info@example.org.” Both examples here use reserved test contacts. Entering a 10-digit North American number such as 202-555-0146 searches for common formatting variants. Use the international prefix for other countries.
+
+Typing stays local. Pressing Enter sends the full contact to the services listed under the box. The no-key providers are the US Federal Register and Internet Archive item descriptions. For an email, Rook also checks GitHub’s public email index and requires the complete email field on the public profile to match. Rook never queries a signup, password recovery or private account endpoint.
+
+Rook checks excerpts and metadata for complete, literal matches. A document may refer to an old, reassigned or shared number. These indexes have limited coverage. Each checks up to eight records, or two GitHub candidates, per request. The reply distinguishes partial, unavailable and completed searches. A browser link opens a broader quoted Google search only when clicked. A firm can optionally configure ROOK_BRAVE_API_KEY in the app environment to add Brave Search results in the chat. Provider costs and quotas may apply. The release contains no key.
+
+Answers mask the submitted contact in the question header. Copy and Save omit the contact search link. Public citations, page titles, provider logs and browser history can still contain identifying information. Use only details authorized for public searching.
 
 ## What is included
 

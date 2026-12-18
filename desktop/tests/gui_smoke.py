@@ -75,7 +75,19 @@ def exercise(root):
         assert "OnLand" in ask("Where do I check deeds in Ontario, Canada?")
         assert "locally" in ask("Decode 849VCWC8+R9")
         assert not app.last.rows
-        assert "public" in ask("test@example.org")
+        from contacts import Result
+
+        with patch("contacts._search", return_value=Result()) as run:
+            app.fill("test@example.org")
+            app.describe()
+            assert "full email" in app.hint.get() and not run.called
+            for value in ("test@example.org", "202-555-0146"):
+                output = ask(value)
+                assert "no exact mention" in output
+                assert value not in output and value not in app.last.plain()
+                assert "google.com" not in app.last.plain() and "Search Google" in output
+                assert not app.last.term and not app.last.rows
+            assert run.call_count in (5, 7)
         assert calls.call_count == 4
     app.toggle(False)
     root.update()

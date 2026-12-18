@@ -21,7 +21,7 @@ KEY = "#031107" if WIN else "#e3e9ef"
 PANEL, INK, LINE = "#111b2c", "#f2f6fb", "#324157"
 MINT, MUTED, INPUT = "#70efda", "#a7b7cc", "#202f45"
 GREETING = "What would you like to look up?"
-IDLE = "Use public search terms only. Type help for examples."
+IDLE = "Search a name, email, phone or property. Type help for examples."
 
 
 class App:
@@ -416,10 +416,13 @@ class App:
                 msg = "Local answer  ·  No search sent"
             else:
                 names = ", ".join(assistant.LABELS[s] for s in plan.sources)
-                msg = f"Send “{plan.query}” to {names}"
+                if plan.mode == "Contact":
+                    msg = f"Enter sends the full {plan.contact.kind} to {names}."
+                else:
+                    msg = f"Send “{plan.query}” to {names}"
             self.hint.set(msg)
         except ValueError:
-            self.hint.set("Enter a public name, handle, business or property question.")
+            self.hint.set("Enter one public name, contact or property question.")
 
     def _busy(self, value):
         self.busy = value
@@ -441,6 +444,8 @@ class App:
         except ValueError as err:
             self.display(str(err))
             return
+        if plan.mode == "Contact":
+            question = "Public " + plan.contact.kind + " search  ·  " + plan.query
         before = self.last if plan.mode == "Follow-up" else None
         self.last = None
         self.version += 1

@@ -38,6 +38,26 @@ The square stops waiting. A request sent earlier may still finish.
 Scroll within longer answers. Click a source to open it in your browser.
 Use the three dots to copy, save plain text or quit. Ctrl+S saves an answer.
 
+EMAIL AND PHONE SEARCH
+
+Paste one email address or phone number and press Enter. Rook accepts a
+North American 10-digit number or a full number with country code.
+Typing stays local. The preview lists the services that will receive the
+full contact when you submit. Test examples use reserved contact details.
+
+    Search public mentions of info@example.org
+    Find public information for +1 202-555-0146
+
+The free search checks Federal Register notices and Internet Archive
+item descriptions. Emails also use the published field on public GitHub
+profiles. Coverage is limited. A match cannot confirm who controls an
+address or number. No exact match leaves that question open.
+
+Select the Google link to search more broadly in your browser. Copy
+and Save leave that search link out. The link can appear in your browser
+history if you open it. If your organization has set ROOK_BRAVE_API_KEY,
+Rook also checks Brave Search snippets. No key is included or required.
+
 WHAT THE RESULTS MEAN
 
 Rook uses an English question parser and a local model to rank public
@@ -66,7 +86,7 @@ Local help, directories, full Plus Codes and follow-ups on retrieved name
 results can work offline. Live searches and opening links require internet.
 Only use public search terms authorized for these services. Public providers
 can log searches and network information. Keep client facts, privileged
-notes, credentials and private contact details out of the question box.
+notes, credentials and unauthorized contact details out of the question box.
 Local filtering is a convenience and cannot catch every sensitive phrase.
 
 The app does not automatically visit result pages, use a browser session,

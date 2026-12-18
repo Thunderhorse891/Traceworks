@@ -9,12 +9,14 @@ from time import monotonic
 import re
 
 import answers
+import contacts
 import land
 import people
 import research as r
 
 LABELS = {
     **answers.LABELS,
+    **contacts.LABELS,
     "photon": "Photon",
     "census": "US Census",
     "metro": "NYC Open Data",
@@ -27,6 +29,8 @@ EXAMPLES = (
     "Where do I check a deed in Ontario, Canada?",
     "Map “Eiffel Tower, Paris, France”",
     "Who owns 700 Lavaca St, Travis County, TX?",
+    "Search public mentions of info@example.org",
+    "Search +1 202-555-0146",
 )
 
 
@@ -44,6 +48,9 @@ class Reply:
         if self.stamp:
             lines.extend(["", "Answered " + self.stamp])
         for i, ref in enumerate(self.sources, 1):
+            if ref.get("manual"):
+                # Search links contain the original contact. Only export direct citations.
+                continue
             lines.extend(["", f"[{i}] {ref['title']}", ref["url"]])
         return "\n".join(lines)
 
@@ -61,6 +68,9 @@ def prepare(question, previous=None):
         "what can you do",
     }:
         return answers.Plan("", "Help", (), True, question)
+    contact = contacts.plan(question)
+    if contact:
+        return contact
     if previous and previous.pending and len(question) <= 95:
         # A response to a geography clarification is local. Never forward a prior case question.
         code, places = land.region(question)
@@ -105,6 +115,9 @@ def reply(plan, model, previous=None, timeout=15):
             + "\n\n".join(EXAMPLES)
             + "\n\nUse double quotes around a public term. Ask “Tell me more” after a name search."
         )
+    if isinstance(plan, contacts.ContactPlan):
+        text, sources = contacts.answer(plan, timeout)
+        return Reply(text, sources, stamp=r.now())
     term, rows = "", ()
     if isinstance(plan, land.Request):
         text, sources = land.answer(plan)
