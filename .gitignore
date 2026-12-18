@@ -26,3 +26,12 @@ Thumbs.db
 .next/
 dist/
 build/
+
+# Desktop distribution files. Source files and catalog are tracked.
+desktop/runtime/
+desktop/app/model/
+desktop/*.exe
+*.res
+__pycache__/
+*.py[cod]
+*.zip

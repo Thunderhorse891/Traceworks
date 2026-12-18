@@ -1,24 +1,15 @@
 {
   "name": "traceworks",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "build:wix": "node scripts/build-wix-custom-element.mjs",
-    "check": "npm run lint:js && npm run test",
-    "ci": "npm run check",
-    "launch:audit": "node scripts/launch-audit.mjs",
-    "launch:env": "node scripts/netlify-env-template.mjs",
-    "launch:secrets": "node scripts/generate-launch-secrets.mjs",
-    "live:smoke": "node scripts/live-smoke.mjs",
     "lint:js": "node scripts/check-syntax.mjs",
-    "test": "node --test --test-concurrency=1"
+    "catalog": "node scripts/desktop-catalog.mjs",
+    "test": "node --test --test-concurrency=1",
+    "test:desktop": "python3 -B -m unittest discover -s desktop/tests",
+    "check": "npm run lint:js && node scripts/desktop-catalog.mjs --check && npm test && npm run test:desktop",
+    "ci": "npm run check"
   },
-  "dependencies": {
-    "@netlify/blobs": "^10.7.2",
-    "cheerio": "^1.0.0",
-    "nodemailer": "^6.9.15",
-    "stripe": "^16.12.0"
-  },
-  "packageManager": "npm@11.11.0"
+  "engines": {"node": ">=22"}
 }

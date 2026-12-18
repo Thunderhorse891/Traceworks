@@ -1,0 +1,74 @@
+[
+  {
+    "name": "Travis County courts",
+    "url": "https://odysseyweb.traviscountytx.gov/Portal",
+    "category": "Courts",
+    "note": "Use Smart Search with Last, First or a case number. Filter by Probate Court. No login needed."
+  },
+  {
+    "name": "Williamson County courts",
+    "url": "https://www.wilcotx.gov/257/Court-Case",
+    "category": "Courts",
+    "note": "Choose Civil, Family and Probate Case Records. Criminal cases use a separate search."
+  },
+  {
+    "name": "Texas citations and notices",
+    "url": "https://topics.txcourts.gov/CitationsPublic",
+    "category": "Courts",
+    "note": "Search by estate name or cause number. Filter by county, court or status."
+  },
+  {
+    "name": "Texas court records guide",
+    "url": "https://guides.sll.texas.gov/court-records/texas-courts",
+    "category": "Courts",
+    "note": "Find county portals or re:SearchTX. The free plan has gaps and some documents cost extra."
+  },
+  {
+    "name": "Federal cases (PACER)",
+    "url": "https://pacer.uscourts.gov/find-case",
+    "category": "Courts",
+    "note": "Search by party or case number. Account required. Searches and records may incur fees."
+  },
+  {
+    "name": "Texas franchise tax status",
+    "url": "https://comptroller.texas.gov/taxes/franchise/account-status/search",
+    "category": "Business",
+    "note": "Search by entity name, taxpayer number or Texas Secretary of State file number."
+  },
+  {
+    "name": "Texas sales tax permits",
+    "url": "https://comptroller.texas.gov/taxes/sales/taxpayer-search.php",
+    "category": "Business",
+    "note": "Check active and inactive permits by legal name or location name and ZIP code."
+  },
+  {
+    "name": "SEC filings (EDGAR)",
+    "url": "https://www.sec.gov/edgar/search/",
+    "category": "Business",
+    "note": "Search federal filings by company, ticker, CIK or keyword. Many private firms do not file."
+  },
+  {
+    "name": "Texas trade licenses (TDLR)",
+    "url": "https://www.tdlr.texas.gov/verify.htm",
+    "category": "Licenses",
+    "note": "Look up individuals and businesses in TDLR industries. Check enforcement orders separately."
+  },
+  {
+    "name": "Texas CPA licenses",
+    "url": "https://portal.tsbpa.texas.gov/php/fpl/indlookup.php",
+    "category": "Licenses",
+    "note": "Enter a license ID alone or use a name with optional city or county filters."
+  },
+  {
+    "name": "Texas appeals (TAMES)",
+    "url": "https://search.txcourts.gov/CaseSearch.aspx?coa=cossup",
+    "category": "Opinions",
+    "note": "Select the appellate court, then search cases or documents. Updates nightly. No trial files."
+  },
+  {
+    "name": "Federal opinions (GovInfo)",
+    "url": "https://www.govinfo.gov/app/collection/USCOURTS/",
+    "category": "Opinions",
+    "note": "Find opinions by court or case number. Coverage varies by court and year."
+  }
+]

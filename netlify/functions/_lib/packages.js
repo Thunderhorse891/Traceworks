@@ -1,13 +1,8 @@
-// Canonical package definitions — single source of truth.
-// IDs must match public/packages.js clientPackages, tier-mapping.js,
-// and the Stripe product/price IDs configured in the Stripe Dashboard.
+// Research templates shared by the source planner and report builder.
 export const PACKAGES = {
   standard: {
     id: 'standard',
     name: 'Standard Property Snapshot',
-    amount: 9900,
-    currency: 'usd',
-    deliveryHours: 24,
     openWebEnabled: false,
     sections: [
       'County Appraisal Property Search',
@@ -19,9 +14,6 @@ export const PACKAGES = {
   ownership_encumbrance: {
     id: 'ownership_encumbrance',
     name: 'Ownership & Encumbrance Intelligence Report',
-    amount: 24900,
-    currency: 'usd',
-    deliveryHours: 48,
     sections: [
       'County Appraisal District Lookup',
       'County Clerk Deed Index',
@@ -34,9 +26,6 @@ export const PACKAGES = {
   probate_heirship: {
     id: 'probate_heirship',
     name: 'Probate & Heirship Investigation Report',
-    amount: 32500,
-    currency: 'usd',
-    deliveryHours: 72,
     sections: [
       'Obituary Index',
       'Probate Case Index',
@@ -48,9 +37,6 @@ export const PACKAGES = {
   asset_network: {
     id: 'asset_network',
     name: 'Asset & Property Network Report',
-    amount: 39900,
-    currency: 'usd',
-    deliveryHours: 72,
     sections: [
       'County Appraisal District Lookup',
       'Tax Collector / Assessment Record',
@@ -64,9 +50,6 @@ export const PACKAGES = {
   comprehensive: {
     id: 'comprehensive',
     name: 'Comprehensive Investigative Report',
-    amount: 54900,
-    currency: 'usd',
-    deliveryHours: 96,
     sections: [
       'County Appraisal District Lookup',
       'Tax Collector / Assessment Record',
@@ -88,7 +71,7 @@ export const PACKAGES = {
 };
 
 export function getPackage(packageId) {
-  return PACKAGES[packageId] ?? null;
+  return Object.hasOwn(PACKAGES, packageId) ? PACKAGES[packageId] : null;
 }
 
 export const VALID_PACKAGE_IDS = Object.keys(PACKAGES);

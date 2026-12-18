@@ -15,7 +15,7 @@ async function walk(dir) {
 }
 
 const files = await walk('netlify/functions');
-files.push('public/app.js');
+files.push(...await walk('scripts'));
 
 for (const file of files) {
   const r = spawnSync(process.execPath, ['--check', file], { stdio: 'inherit' });

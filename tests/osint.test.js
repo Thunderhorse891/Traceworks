@@ -121,7 +121,7 @@ test('gatherOsint normalizes legacy package aliases and counts structured eviden
       input: { ownerName: 'Jordan Mercer' }
     },
     env: {
-      PAID_FULFILLMENT_STRICT: 'true',
+      TRACEWORKS_STRICT_SOURCES: 'true',
       PUBLIC_RECORD_SOURCE_CONFIG: JSON.stringify({
         countyProperty: [
           {
@@ -284,7 +284,7 @@ test('gatherOsint ranks higher-trust provider evidence ahead of weaker open-web 
   assert.equal(result.sources.at(-1).provider, 'reddit');
 });
 
-test('standard package does not transmit customer identifiers to open-web providers', async () => {
+test('standard package does not transmit subject identifiers to open-web providers', async () => {
   let calls = 0;
   const result = await gatherOsint('private owner and property address', {
     packageId: 'standard',
@@ -297,4 +297,34 @@ test('standard package does not transmit customer identifiers to open-web provid
   assert.equal(calls, 0);
   assert.equal(result.coverage.totalOpenWebSources, 0);
   assert.ok(result.providerNote.includes('intentionally disabled'));
+});
+
+test('structured evidence counts only hits while preserving the complete retrieval log', async () => {
+  const probateIndex = ['first', 'second', 'empty', 'blocked', 'error', 'skipped'].map(id => ({
+    id, name: id, type: 'json',
+    coverage: { counties: [id === 'skipped' ? 'Dallas' : 'Travis'] },
+    request: { urlTemplate: 'https://records.example/' + id + '?q={decedent}' },
+    extraction: { itemsPath: 'cases', map: { caseNumber: 'id' } }
+  }));
+  const result = await gatherOsint('Dana Example', {
+    packageId: 'probate_heirship', allowOpenWeb: false,
+    publicRecordOrder: { input: { decedentName: 'Dana Example', state: 'TX', county: 'Travis' } },
+    env: { PUBLIC_RECORD_SOURCE_CONFIG: JSON.stringify({ probateIndex }) },
+    fetchImpl: async url => {
+      const id = new URL(url).pathname.slice(1);
+      const status = { blocked: 403, error: 400 }[id] ?? 200;
+      const cases = id === 'empty' ? [] : [{ id }];
+      return { ok: status === 200, status, text: async () => JSON.stringify({ cases }) };
+    }
+  });
+
+  assert.deepEqual(result.evidence.map(item => item.status),
+    ['found', 'found', 'not_found', 'blocked', 'error', 'skipped']);
+  assert.equal(result.coverage.totalStructuredEvidence, 2);
+  assert.equal(result.coverage.totalOpenWebSources, 0);
+  assert.equal(result.coverage.totalSources, 2);
+  assert.deepEqual(
+    result.publicRecords.sources.map(source => source.data.map(row => row.caseNumber)),
+    [['first'], ['second'], [], [], [], []]
+  );
 });

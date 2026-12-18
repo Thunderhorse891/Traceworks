@@ -1,34 +1,24 @@
-import { assessSourceProofGate } from './launch-audit.js';
+import { assessPackageJurisdictionCoverage } from './sources/source-config.js';
 import { gatherOsint } from './osint.js';
 import { getPackage } from './packages.js';
-import { buildInputCriteria, normalizeCheckoutPayload, validateCheckoutPayload } from './validation.js';
+import { buildInputCriteria, normalizeResearchPayload, validateResearchPayload } from './validation.js';
 
 function clean(value) {
   return String(value || '').trim();
 }
 
-function normalizeProofPayload(raw = {}) {
-  return normalizeCheckoutPayload({
-    packageId: raw.packageId,
-    customerName: 'TraceWorks Ops',
-    customerEmail: 'ops@traceworks.example',
-    subjectName: raw.subjectName,
-    subjectType: raw.subjectType,
-    county: raw.county,
-    state: raw.state,
-    lastKnownAddress: raw.lastKnownAddress,
-    websiteProfile: raw.websiteProfile,
-    parcelId: raw.parcelId,
-    alternateNames: raw.alternateNames,
-    dateOfBirth: raw.dateOfBirth,
-    deathYear: raw.deathYear,
-    subjectPhone: raw.subjectPhone,
-    subjectEmail: raw.subjectEmail,
-    requestedFindings: raw.requestedFindings,
-    goals: raw.goals,
-    legalConsent: true,
-    tosConsent: true
-  });
+// The source gate checks only whether the requested families cover this jurisdiction.
+function assessSourceProofGate(packageId, input, env) {
+  const orderCoverage = assessPackageJurisdictionCoverage({ packageId, input, env });
+  return {
+    orderCoverage,
+    launchReady: orderCoverage.coverageReady,
+    launchMessage: orderCoverage.summary,
+    launchBlockingAreas: orderCoverage.coverageReady ? [] : ['jurisdiction'],
+    launchBlockingDetails: orderCoverage.blockingFamilies,
+    manualReviewLikely: orderCoverage.manualReviewFamilies.length > 0,
+    manualReviewDetails: orderCoverage.manualReviewFamilies
+  };
 }
 
 function buildProofQuery(criteria) {
@@ -76,14 +66,14 @@ function summarizeProof(result, gate) {
 
 export async function runSourceProof(rawPayload, { fetchImpl = fetch, env = process.env, deps = {} } = {}) {
   const startedAt = new Date().toISOString();
-  const payload = normalizeProofPayload(rawPayload);
+  const payload = normalizeResearchPayload(rawPayload);
   const pkg = getPackage(payload.packageId);
 
   if (!pkg) {
     return { ok: false, startedAt, errors: ['Invalid package selected.'] };
   }
 
-  const errors = validateCheckoutPayload(payload).filter((message) => !message.startsWith('Terms consent') && !message.startsWith('Legal use acknowledgement'));
+  const errors = validateResearchPayload(payload);
   if (errors.length) {
     return { ok: false, startedAt, packageId: payload.packageId, errors };
   }
@@ -111,6 +101,7 @@ export async function runSourceProof(rawPayload, { fetchImpl = fetch, env = proc
     fetchImpl,
     env,
     packageId: payload.packageId,
+    allowOpenWeb: rawPayload.allowOpenWeb === true,
     publicRecordOrder: buildPublicRecordOrder(payload.packageId, inputCriteria)
   });
 

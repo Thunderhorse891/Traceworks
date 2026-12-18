@@ -1,3 +1,4 @@
+import { renderSourceUrl } from "./report-link.js";
 import { getPackage } from "./packages.js";
 
 const TIER_BLUEPRINT = {
@@ -77,13 +78,6 @@ function escapeHtml(value) {
     .replaceAll("'", "&#39;");
 }
 
-function confidenceFromSources(sources) {
-  if (sources.length === 0) return "Unverified";
-  if (sources.length >= 8) return "High";
-  if (sources.length >= 4) return "Medium";
-  return "Guarded";
-}
-
 function buildOwnershipTrail(sources, subject) {
   return sources.slice(0, 5).map((source, index) => ({
     idx: index + 1,
@@ -136,19 +130,15 @@ function buildNextActions(report) {
     ];
   }
 
-  const escalation = report.confidence === "Guarded"
-    ? "Escalation rule: confidence is Guarded, so add manual clerk pull and analyst verification before court submission."
-    : `Escalation rule: if confidence is ${report.confidence}, require human analyst review before court submission.`;
-
   return [
     `Within 24h: verify top ${Math.min(report.sources.length, 3)} citations with direct first-party source pulls.`,
     "Within 48h: prepare a source appendix with timestamps or screenshots for the strongest leads.",
     "Before filing or outreach: confirm identity and address matches against official county or court records.",
-    escalation
+    "Require analyst verification before relying on any source in a filing."
   ];
 }
 
-export function buildReport({ packageId, customerName, customerEmail, companyName, website, goals, intel, caseRef }) {
+export function buildReport({ packageId, companyName, website, goals, intel, caseRef }) {
   const pkg = getPackage(packageId);
   if (!pkg) throw new Error(`Unknown package: ${packageId}`);
 
@@ -167,15 +157,16 @@ export function buildReport({ packageId, customerName, customerEmail, companyNam
     ? "Only the cited sources below were returned in this run. Uncovered sections remain unverified and require manual follow-up."
     : "No cited OSINT sources were returned in this run. Report sections describe requested scope only and do not imply verified findings.";
 
-  const sections = blueprint.sections.map((title, index) => {
-    const source = sources[index] || null;
+  // Search rank does not establish section relevance or identity.
+  const sections = blueprint.sections.map((title) => {
+    const source = sources.find((hit) => hit.sectionTitle === title && hit.url);
     return {
       title,
       findings: source
         ? [
             `${title} returned at least one cited lead for ${subject}.`,
             `Objective alignment: ${objective}`,
-            `Primary corroboration: ${source.title} (${source.url}).`
+            `Unverified source lead: ${source.title} (${source.url}).`
           ].map((line) => nonBlank(line))
         : [
             `${title} did not return a cited source hit for ${subject} in this run.`,
@@ -187,8 +178,6 @@ export function buildReport({ packageId, customerName, customerEmail, companyNam
 
   const report = {
     generatedAt: new Date().toISOString(),
-    customerName: nonBlank(customerName, "Valued client"),
-    customerEmail: nonBlank(customerEmail, "No customer email captured"),
     caseRef: nonBlank(caseRef, "Pending case reference"),
     package: pkg.name,
     packageId: pkg.id,
@@ -196,7 +185,7 @@ export function buildReport({ packageId, customerName, customerEmail, companyNam
     website: nonBlank(website, "Website/profile not provided"),
     subject,
     objective,
-    confidence: confidenceFromSources(sources),
+    confidence: "Unverified",
     providerNote: nonBlank(intel?.providerNote, defaultProviderNote),
     queryPlan: intel?.queryPlan?.length ? intel.queryPlan : [subject],
     coverage,
@@ -219,7 +208,6 @@ export function reportToText(report) {
     `Dossier Type: ${report.dossierName}`,
     `Generated: ${report.generatedAt}`,
     `Case Reference: ${report.caseRef}`,
-    `Client: ${report.customerName}`,
     `Subject: ${report.subject}`,
     `Package: ${report.package}`,
     `Confidence: ${report.confidence}`,
@@ -249,9 +237,9 @@ export function reportToText(report) {
   lines.push("\nNext 48 Hours Actions");
   for (const action of report.nextActions48h) lines.push(`- ${action}`);
 
-  lines.push("\nOwnership Trail");
+  lines.push("\nLead History");
   if (!report.ownershipTrail.length) {
-    lines.push("- No ownership-trail citations were returned in this run.");
+    lines.push("- No source citations were returned in this run.");
   } else {
     for (const row of report.ownershipTrail) {
       lines.push(`- #${row.idx} | ${row.who} | ${row.what} | ${row.when} | ${row.how} | ${row.why}`);
@@ -285,7 +273,7 @@ export function reportToHtml(report) {
     .join("");
 
   const citationRows = report.sources
-    .map((source, index) => `<tr><td>${index + 1}</td><td>${escapeHtml(source.title)}</td><td><a href="${escapeHtml(source.url)}">${escapeHtml(source.url)}</a></td><td>${escapeHtml(source.sourceType)}</td><td>${escapeHtml(source.confidence)}</td></tr>`)
+    .map((source, index) => `<tr><td>${index + 1}</td><td>${escapeHtml(source.title)}</td><td>${renderSourceUrl(source.url, escapeHtml)}</td><td>${escapeHtml(source.sourceType)}</td><td>${escapeHtml(source.confidence)}</td></tr>`)
     .join("");
 
   const redFlags = report.redFlags.map((flag) => `<li>${escapeHtml(flag)}</li>`).join("");
@@ -310,14 +298,14 @@ export function reportToHtml(report) {
     .disclaimer{margin-top:14px;color:#9bacd1;font-size:12px}
   </style></head><body>
   <article class="wrap"><header class="hero"><h1>${escapeHtml(report.dossierName)}</h1><p class="sub">TraceWorks investigative report based only on the cited sources returned in this run.</p>
-  <div class="meta"><div class="pill"><strong>Case Ref:</strong> ${escapeHtml(report.caseRef)}</div><div class="pill"><strong>Client:</strong> ${escapeHtml(report.customerName)}</div><div class="pill"><strong>Subject:</strong> ${escapeHtml(report.subject)}</div><div class="pill"><strong>Package:</strong> ${escapeHtml(report.package)}</div><div class="pill"><strong>Confidence:</strong> ${escapeHtml(report.confidence)}</div><div class="pill"><strong>Generated:</strong> ${escapeHtml(report.generatedAt)}</div><div class="pill"><strong>Objective:</strong> ${escapeHtml(report.objective)}</div></div></header>
+  <div class="meta"><div class="pill"><strong>Case Ref:</strong> ${escapeHtml(report.caseRef)}</div><div class="pill"><strong>Subject:</strong> ${escapeHtml(report.subject)}</div><div class="pill"><strong>Package:</strong> ${escapeHtml(report.package)}</div><div class="pill"><strong>Confidence:</strong> ${escapeHtml(report.confidence)}</div><div class="pill"><strong>Generated:</strong> ${escapeHtml(report.generatedAt)}</div><div class="pill"><strong>Objective:</strong> ${escapeHtml(report.objective)}</div></div></header>
   <div class="body"><section class="card"><h3>OSINT Coverage Summary</h3><ul><li>Providers with hits: ${escapeHtml(report.coverage.providersWithHits)}</li><li>Distinct domains: ${escapeHtml(report.coverage.distinctDomains)}</li><li>Total sources: ${escapeHtml(report.coverage.totalSources)}</li><li>Query plan: ${escapeHtml(report.queryPlan.join(" | "))}</li></ul></section>${findings}
   <h2>Evidence Matrix</h2>
   ${report.evidenceMatrix.length ? `<table><thead><tr><th>#</th><th>Signal</th><th>Strength</th><th>Domain</th><th>Provider</th><th>Follow-up</th></tr></thead><tbody>${evidenceRows}</tbody></table>` : '<div class="empty">No cited sources were returned in this run.</div>'}
   <h2>Red Flags & Gaps</h2><section class="card"><ul>${redFlags}</ul></section>
   <h2>Next 48 Hours Actions</h2><section class="card"><ul>${nextActions}</ul></section>
-  <h2>Ownership Trail — Who / What / When / How / Why</h2>
-  ${report.ownershipTrail.length ? `<table><thead><tr><th>#</th><th>Who</th><th>What Happened</th><th>When</th><th>Instrument / Mechanism</th><th>Why / Context</th></tr></thead><tbody>${trailRows}</tbody></table>` : '<div class="empty">No ownership-trail citations were returned in this run.</div>'}
+  <h2>Lead History — Who / What / When / How / Why</h2>
+  ${report.ownershipTrail.length ? `<table><thead><tr><th>#</th><th>Who</th><th>What Happened</th><th>When</th><th>Instrument / Mechanism</th><th>Why / Context</th></tr></thead><tbody>${trailRows}</tbody></table>` : '<div class="empty">No source citations were returned in this run.</div>'}
   <h2>Source Citations</h2>
   ${report.sources.length ? `<table><thead><tr><th>#</th><th>Source</th><th>URL</th><th>Type</th><th>Confidence</th></tr></thead><tbody>${citationRows}</tbody></table>` : '<div class="empty">No cited sources were returned in this run.</div>'}
   <p class="disclaimer">${escapeHtml(report.providerNote)}<br/>${escapeHtml(report.disclaimer)}</p></div></article>

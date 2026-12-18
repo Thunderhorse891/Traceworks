@@ -21,14 +21,14 @@ import { gatherOsint } from './osint.js';
 import { resolveInvestigationInput } from './validation.js';
 
 function requireConfiguredSources(keys, env = process.env) {
-  const strict = String(env.PAID_FULFILLMENT_STRICT || 'true').toLowerCase() !== 'false';
+  const strict = String(env.TRACEWORKS_STRICT_SOURCES || 'true').toLowerCase() !== 'false';
   if (!strict) return;
   const missing = keys.filter((key) => !String(env[key] || '').trim());
   if (missing.length) throw new Error(`Missing required source configuration: ${missing.join(', ')}`);
 }
 
 function missingConfiguredSources(keys, env = process.env) {
-  const strict = String(env.PAID_FULFILLMENT_STRICT || 'true').toLowerCase() !== 'false';
+  const strict = String(env.TRACEWORKS_STRICT_SOURCES || 'true').toLowerCase() !== 'false';
   if (!strict) return [];
   return keys.filter((key) => !String(env[key] || '').trim());
 }
@@ -63,7 +63,7 @@ function makePublicRecordInput(input) {
 }
 
 function shouldEnrichWithOsint(env = process.env) {
-  return String(env.TRACEWORKS_ENABLE_OSINT_ENRICHMENT || 'true').toLowerCase() !== 'false';
+  return String(env.TRACEWORKS_ENABLE_OSINT_ENRICHMENT).toLowerCase() === 'true';
 }
 
 function buildOsintQuery(input) {
@@ -83,7 +83,7 @@ function buildOsintQuery(input) {
 async function gatherWorkflowOsint(order, input, packageId, ctx = {}) {
   const env = ctx.env || process.env;
   // The Standard Property Snapshot is deliberately limited to the configured
-  // official county property source. Open-web enrichment is outside its paid
+  // official county property source. Open-web enrichment is outside its
   // scope and can introduce unrelated people or properties into the report.
   if (packageId === 'standard') return null;
   if (!shouldEnrichWithOsint(env) || ctx.skipOsint) return null;
@@ -355,11 +355,11 @@ export async function runComprehensiveReport(order, ctx = {}) {
   };
 }
 
-export function tierRunnerFor(purchasedTier) {
-  if (purchasedTier === REPORT_TIER.STANDARD_REPORT) return runStandardReport;
-  if (purchasedTier === REPORT_TIER.OWNERSHIP_ENCUMBRANCE_REPORT) return runOwnershipEncumbranceReport;
-  if (purchasedTier === REPORT_TIER.PROBATE_HEIRSHIP_REPORT) return runProbateHeirshipReport;
-  if (purchasedTier === REPORT_TIER.ASSET_NETWORK_REPORT) return runAssetNetworkReport;
-  if (purchasedTier === REPORT_TIER.COMPREHENSIVE_REPORT) return runComprehensiveReport;
-  throw new Error(`No workflow handler configured for purchased tier: ${purchasedTier}`);
+export function tierRunnerFor(reportTier) {
+  if (reportTier === REPORT_TIER.STANDARD_REPORT) return runStandardReport;
+  if (reportTier === REPORT_TIER.OWNERSHIP_ENCUMBRANCE_REPORT) return runOwnershipEncumbranceReport;
+  if (reportTier === REPORT_TIER.PROBATE_HEIRSHIP_REPORT) return runProbateHeirshipReport;
+  if (reportTier === REPORT_TIER.ASSET_NETWORK_REPORT) return runAssetNetworkReport;
+  if (reportTier === REPORT_TIER.COMPREHENSIVE_REPORT) return runComprehensiveReport;
+  throw new Error(`No workflow handler configured for report type: ${reportTier}`);
 }

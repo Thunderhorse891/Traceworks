@@ -1,0 +1,207 @@
+{
+  "countyProperty": [
+    {
+      "id": "tx_williamson_appraisal",
+      "name": "Williamson Central Appraisal District",
+      "type": "json",
+      "discovery": {
+        "multipath": true
+      },
+      "coverage": {
+        "states": [
+          "TX"
+        ],
+        "counties": [
+          "Williamson"
+        ]
+      },
+      "request": {
+        "urlTemplate": "https://search.wcad.org/ProxyT/Search/Properties/quick/?f={owner}&pn=1&st=4&so=desc&pt=RP%3BPP%3BMH%3BNR&ty=2027",
+        "method": "GET"
+      },
+      "extraction": {
+        "itemsPath": "ResultList",
+        "map": {
+          "owner": "OwnerName",
+          "address": "SitusAddress",
+          "account": "PropertyNumber",
+          "propertyId": "PropertyQuickRefID"
+        }
+      },
+      "portal": "https://www.wcad.org/"
+    }
+  ],
+  "countyRecorder": [
+    {
+      "id": "tx_harris_clerk_real_property",
+      "name": "Harris County Clerk Real Property Search",
+      "type": "html",
+      "coverage": {
+        "states": [
+          "TX"
+        ],
+        "counties": [
+          "Harris"
+        ]
+      },
+      "request": {
+        "urlTemplate": "https://www.cclerk.hctx.net/applications/websearch/RP.aspx?name={owner}",
+        "method": "GET"
+      },
+      "extraction": {
+        "itemRegex": "<tr[^>]*>\\s*<td[^>]*>([^<]*)</td>\\s*<td[^>]*>([^<]*)</td>\\s*<td[^>]*>([^<]*)</td>\\s*<td[^>]*>([^<]*)</td>",
+        "map": {
+          "recordingDate": 1,
+          "instrumentType": 2,
+          "grantorGrantee": 3,
+          "instrumentNumber": 4
+        }
+      },
+      "portal": "https://cclerk.hctx.net/Applications/WebSearch/RP.aspx"
+    },
+    {
+      "id": "tx_dallas_county_clerk",
+      "name": "Dallas County Clerk Recorder Search",
+      "type": "html",
+      "coverage": {
+        "states": [
+          "TX"
+        ],
+        "counties": [
+          "Dallas"
+        ]
+      },
+      "request": {
+        "urlTemplate": "https://www.dallascounty.org/government/county-clerk/recording/search.php?name={owner}",
+        "method": "GET"
+      },
+      "extraction": {
+        "itemRegex": "<tr[^>]*>\\s*<td[^>]*>([^<]*)</td>\\s*<td[^>]*>([^<]*)</td>\\s*<td[^>]*>([^<]*)</td>\\s*<td[^>]*>([^<]*)</td>",
+        "map": {
+          "recordingDate": 1,
+          "instrumentType": 2,
+          "grantorGrantee": 3,
+          "instrumentNumber": 4
+        }
+      },
+      "portal": "https://dallascounty.org/services/record-search/"
+    }
+  ],
+  "probateIndex": [
+    {
+      "id": "tx_travis_probate_index",
+      "name": "Travis County Probate Search",
+      "type": "html",
+      "coverage": {
+        "states": [
+          "TX"
+        ],
+        "counties": [
+          "Travis"
+        ]
+      },
+      "request": {
+        "urlTemplate": "https://odysseyweb.traviscountytx.gov/Portal/Home/WorkspaceMode?p={decedent}",
+        "method": "GET"
+      },
+      "extraction": {
+        "itemRegex": "<tr[^>]*>\\s*<td[^>]*>([^<]*)</td>\\s*<td[^>]*>([^<]*)</td>\\s*<td[^>]*>([^<]*)</td>",
+        "map": {
+          "caseNumber": 1,
+          "filingDate": 2,
+          "status": 3
+        }
+      },
+      "portal": "https://odysseyweb.traviscountytx.gov/Portal"
+    },
+    {
+      "id": "tx_tarrant_probate_index",
+      "name": "Tarrant County Probate Search",
+      "type": "html",
+      "coverage": {
+        "states": [
+          "TX"
+        ],
+        "counties": [
+          "Tarrant"
+        ]
+      },
+      "request": {
+        "urlTemplate": "https://courts.tarrantcounty.com/Case/Search?name={decedent}",
+        "method": "GET"
+      },
+      "extraction": {
+        "itemRegex": "<tr[^>]*>\\s*<td[^>]*>([^<]*)</td>\\s*<td[^>]*>([^<]*)</td>\\s*<td[^>]*>([^<]*)</td>",
+        "map": {
+          "caseNumber": 1,
+          "filingDate": 2,
+          "status": 3
+        }
+      },
+      "portal": "https://www.tarrantcountytx.gov/en/county-clerk/civil-courts/probate-courts/online-searches.html"
+    }
+  ],
+  "entitySearch": [
+    {
+      "id": "tx_sos_entity_search",
+      "name": "Texas Comptroller Franchise Tax Account Status",
+      "type": "html",
+      "coverage": {
+        "states": [
+          "TX"
+        ]
+      },
+      "request": {
+        "urlTemplate": "https://mycpa.cpa.state.tx.us/coa/search.do?entityName={entityName}",
+        "method": "GET"
+      },
+      "extraction": {
+        "itemRegex": "<tr[^>]*>\\s*<td[^>]*>([^<]*)</td>\\s*<td[^>]*>([^<]*)</td>\\s*<td[^>]*>([^<]*)</td>\\s*<td[^>]*>([^<]*)</td>",
+        "map": {
+          "entityName": 1,
+          "state": 2,
+          "status": 3,
+          "filingNumber": 4
+        }
+      },
+      "portal": "https://comptroller.texas.gov/taxes/franchise/account-status/search"
+    },
+    {
+      "id": "opencorporates_company_search",
+      "name": "OpenCorporates Company Search",
+      "type": "json",
+      "request": {
+        "urlTemplate": "https://api.opencorporates.com/v0.4/companies/search?q={entityName}&per_page=5",
+        "method": "GET"
+      },
+      "extraction": {
+        "itemsPath": "results.companies",
+        "map": {
+          "entityName": "company.name",
+          "state": "company.jurisdiction_code",
+          "status": "company.current_status",
+          "filingNumber": "company.company_number"
+        }
+      }
+    },
+    {
+      "id": "sec_edgar_company_search",
+      "name": "SEC EDGAR Company Search",
+      "type": "html",
+      "request": {
+        "urlTemplate": "https://www.sec.gov/edgar/search/#/q={entityName}",
+        "method": "GET",
+        "headers": {
+          "user-agent": "TraceWorks public records research"
+        }
+      },
+      "extraction": {
+        "itemRegex": "<h4[^>]*>([^<]*)</h4>",
+        "map": {
+          "entityName": 1
+        }
+      },
+      "portal": "https://www.sec.gov/edgar/search/"
+    }
+  ]
+}

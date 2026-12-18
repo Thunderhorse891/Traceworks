@@ -1,8 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { buildOsintDebug } from '../netlify/functions/admin-case-debug.js';
-import { appendRepoCategoryPanel, buildRepoCategoryPanel } from '../netlify/functions/_lib/fulfillment.js';
+import { appendRepoCategoryPanel, buildRepoCategoryPanel, buildOsintDebug } from '../netlify/functions/_lib/osint-diagnostics.js';
 
 const SAMPLE_ORDER = {
   caseRef: 'TW-CASE-123',
@@ -116,7 +115,7 @@ const SAMPLE_ORDER = {
   }
 };
 
-test('buildOsintDebug normalizes case debug payload for admin dashboard', () => {
+test('buildOsintDebug normalizes case debug payload for local review', () => {
   const debug = buildOsintDebug(SAMPLE_ORDER);
   assert.equal(debug.caseRef, 'TW-CASE-123');
   assert.equal(debug.packageId, 'probate_heirship');
@@ -133,7 +132,7 @@ test('buildRepoCategoryPanel summarizes repo-mapped OSINT category runs', () => 
   assert.ok(panel);
   assert.equal(panel.title, 'Repo-Mapped OSINT Category Runs');
   assert.ok(panel.items.some((item) => item.includes('Probate and estate docket search')));
-  assert.ok(panel.items.some((item) => item.includes('Overall repo references used in this run')));
+  assert.ok(panel.items.some((item) => item.includes('Reference projects only (not executed)')));
 });
 
 test('appendRepoCategoryPanel appends repo-mapped section without losing existing panels', () => {

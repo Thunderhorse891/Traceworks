@@ -48,7 +48,7 @@ test('every package OSINT category resolves to a configured repo map entry', () 
   }
 });
 
-test('gatherOsint returns repo-backed category plans for purchased package categories', async () => {
+test('gatherOsint returns repo-backed category plans for selected research categories', async () => {
   const pkg = getPackage('probate_heirship');
   const result = await gatherOsint('Jane Doe Travis County TX', {
     packageId: 'probate_heirship',
@@ -63,6 +63,7 @@ test('gatherOsint returns repo-backed category plans for purchased package categ
   });
 
   assert.deepEqual(result.osintCategories, pkg.osintCategories);
+  assert.match(result.providerNote, /references only/i);
   assert.equal(result.repoCategoryResults.length, pkg.osintCategories.length);
   assert.ok(result.repoReferences.length >= pkg.osintCategories.length);
   for (const categoryResult of result.repoCategoryResults) {

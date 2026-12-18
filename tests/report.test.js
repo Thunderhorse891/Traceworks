@@ -3,11 +3,12 @@ import assert from 'node:assert/strict';
 import { buildReport, reportToHtml } from '../netlify/functions/_lib/report.js';
 import { buildDynamicReportFromWorkflow, dynamicReportToHtml, dynamicReportToText } from '../netlify/functions/_lib/dynamic-report-builder.js';
 import { CONFIDENCE, SOURCE_STATUS } from '../netlify/functions/_lib/workflow-results.js';
-import { normalizeCheckoutPayload, validateCheckoutPayload } from '../netlify/functions/_lib/validation.js';
+import { normalizeResearchPayload, validateResearchPayload } from '../netlify/functions/_lib/validation.js';
+import { REPORT_TIER, resolveReportTier } from '../netlify/functions/_lib/tier-mapping.js';
 
 const PACKAGE_IDS = ['standard', 'ownership_encumbrance', 'probate_heirship', 'asset_network', 'comprehensive'];
 
-test('all 4 tiers generate non-blank sections and premium structures', () => {
+test('all report types generate non-blank sections with actionable findings', () => {
   for (const id of PACKAGE_IDS) {
     const report = buildReport({ packageId: id, caseRef: 'TW-TEST-1', intel: { sources: [], providerNote: '' } });
     assert.ok(report.dossierName.length > 0);
@@ -35,23 +36,15 @@ test('html rendering includes evidence matrix and action sections', () => {
   assert.equal(html.includes('null'), false);
 });
 
-test('checkout payload validation enforces legal and terms consent', () => {
-  const payload = normalizeCheckoutPayload({
-    packageId: 'standard',
-    customerName: 'Law Firm',
-    customerEmail: 'invalid-email',
-    companyName: '',
-    legalConsent: false,
-    tosConsent: false
-  });
-
-  const errors = validateCheckoutPayload(payload);
-  assert.ok(errors.length >= 3);
+test('research validation rejects missing subject and county', () => {
+  const errors = validateResearchPayload(normalizeResearchPayload({ packageId: 'standard' }));
+  assert.ok(errors.some(error => /subject name/i.test(error)));
+  assert.ok(errors.some(error => /county/i.test(error)));
 });
 
-test('report includes no-refund redo policy language in disclaimer', () => {
+test('report disclaimer explains limitations and professional review', () => {
   const report = buildReport({ packageId: 'standard', caseRef: 'TW-TEST-3' });
-  assert.ok(report.disclaimer.includes('not legal advice') || report.disclaimer.includes('not legal advice'));
+  assert.ok(report.disclaimer.includes('not legal advice'));
   assert.ok(report.disclaimer.includes('licensed professionals'));
 });
 
@@ -100,11 +93,7 @@ test('dynamic report counts skipped sources separately from errors', () => {
         }
       ]
     },
-    {
-      customerName: 'TraceWorks QA',
-      customerEmail: 'qa@example.com',
-      purchased_tier: 'comprehensive'
-    }
+    { packageId: 'comprehensive' }
   );
 
   assert.equal(report.sourceSummary.skipped, 1);
@@ -166,11 +155,7 @@ test('dynamic report surfaces workflow intelligence panels from real derived dat
         }
       ]
     },
-    {
-      customerName: 'TraceWorks QA',
-      customerEmail: 'qa@example.com',
-      purchased_tier: 'comprehensive'
-    }
+    { packageId: 'comprehensive' }
   );
 
   const text = dynamicReportToText(report);
@@ -194,17 +179,17 @@ test('dynamic report separates linked property matches from broad candidates', (
       tier: 'standard',
       orderId: 'TW-TEST-PROPERTY',
       overallStatus: 'partial',
-      inputs: { ownerName: 'Erin Wyrick' },
+      inputs: { ownerName: 'Dana Example' },
       publicRecords: {
         findings: {
           propertyMatches: [],
-          propertyCandidates: [{ owner: 'Another Wyrick', address: '100 Example St', matchLevel: 'possible' }]
+          propertyCandidates: [{ owner: 'Another Example', address: '100 Example St', matchLevel: 'possible' }]
         },
         gaps: ['No exact or likely county property match found.']
       },
       sources: []
     },
-    { customerName: 'TraceWorks QA', customerEmail: 'qa@example.com', purchased_tier: 'standard' }
+    { packageId: 'standard' }
   );
 
   const text = dynamicReportToText(report);
@@ -212,4 +197,55 @@ test('dynamic report separates linked property matches from broad candidates', (
   assert.ok(text.includes('Confirmed or likely property matches: 0'));
   assert.ok(text.includes('Broad candidates requiring identity verification: 1'));
   assert.ok(text.includes('No candidate was attributed to the submitted person'));
+});
+
+test('each research plan resolves directly to its report type', () => {
+  for (const packageId of PACKAGE_IDS) {
+    assert.equal(resolveReportTier({ packageId }), REPORT_TIER[packageId.toUpperCase() + '_REPORT']);
+  }
+  assert.throws(() => resolveReportTier({ packageId: 'unknown' }));
+  assert.throws(() => resolveReportTier({ packageId: 'constructor' }));
+});
+
+test('unrelated leads do not count as support for a section or elevate confidence by volume', () => {
+  const sources = Array.from({ length: 10 }, (_, index) => ({
+    title: 'Unrelated lead ' + index, url: 'https://example.org/' + index, confidence: 'low'
+  }));
+  const options = { packageId: 'standard', caseRef: 'TW-SCOPE' };
+  const one = buildReport({ ...options, intel: { sources: sources.slice(0, 1) } });
+  const many = buildReport({ ...options, intel: { sources } });
+  assert.equal(many.confidence, one.confidence);
+  assert.doesNotMatch(many.confidence, /^(high|confirmed|verified)$/i);
+  assert.equal(many.sources.length, sources.length);
+  for (const section of many.sections) {
+    assert.ok(section.findings.some(line => line.includes('did not return a cited source hit')));
+    assert.doesNotMatch(section.findings.join(' '), /Unrelated lead/);
+  }
+
+  const sectionTitle = one.sections[1].title;
+  const matched = buildReport({ ...options, intel: { sources: [{ ...sources[0], sectionTitle, title: 'Relevant finding' }] } });
+  assert.match(matched.sections[1].findings.join(' '), /Relevant finding/);
+  assert.doesNotMatch(matched.sections[0].findings.join(' '), /Relevant finding/);
+});
+
+test('provider markup is inert and only web citations become clickable in both HTML reports', () => {
+  const sources = [
+    { title: 'Review <Example>', url: 'file:///sample.txt' },
+    { title: 'Public record', url: 'https://records.example/one' }
+  ];
+  const summary = reportToHtml(buildReport({ packageId: 'standard', intel: { sources } }));
+  const details = dynamicReportToHtml(buildDynamicReportFromWorkflow({
+    tier: 'standard', orderId: 'TW-LINKS', inputs: {}, overallStatus: 'partial',
+    sources: sources.map(({ title, url }, i) => ({
+      sourceId: 's' + i, sourceLabel: title, sourceUrl: url, status: SOURCE_STATUS.NOT_FOUND,
+      confidence: CONFIDENCE.NOT_VERIFIED, data: []
+    }))
+  }, { packageId: 'standard' }));
+
+  for (const html of [summary, details]) {
+    assert.match(html, /Review &lt;Example&gt;/);
+    assert.doesNotMatch(html, /<Example>/);
+    assert.doesNotMatch(html, /href=["']file:/i);
+    assert.ok(html.includes('href="https://records.example/one"'));
+  }
 });

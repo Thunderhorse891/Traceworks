@@ -7,7 +7,7 @@ import { loadSourceConfig } from './sources/source-config.js';
 import { canonicalPackageId, packageSupportsPublicRecordFamily, publicRecordFamiliesForPackage } from './package-contract.js';
 
 function isStrict(env = process.env) {
-  return String(env.PAID_FULFILLMENT_STRICT || 'true').toLowerCase() !== 'false';
+  return String(env.TRACEWORKS_STRICT_SOURCES || 'true').toLowerCase() !== 'false';
 }
 
 function requireConfigs(configs, name, env) {
@@ -43,6 +43,7 @@ function evidenceToSourceResult(evidence, dataRows = []) {
   return makeSourceResult({
     sourceId: evidence.sourceId,
     sourceLabel: evidence.sourceName,
+    queriedAt: evidence.timestamp,
     sourceUrl: evidence.url,
     queryUsed: JSON.stringify(evidence.query || {}),
     status,
@@ -68,10 +69,7 @@ function buildHealthSummary(evidence = []) {
 function pushEvidence(payload, out) {
   payload.evidence.push(...out.evidence);
   for (const e of out.evidence) {
-    const queryTerm = String(e?.query?.owner || e?.query?.address || e?.query?.parcel || '').trim();
-    const rows = queryTerm
-      ? out.results.filter((row) => Array.isArray(row?.matchedQueries) && row.matchedQueries.includes(queryTerm))
-      : out.results;
+    const rows = out.rowsByEvidence.get(e) || [];
     payload.sources.push(evidenceToSourceResult(e, rows));
   }
 }

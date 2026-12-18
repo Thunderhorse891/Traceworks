@@ -82,6 +82,7 @@ function skipForCoverage(config, query) {
 export async function runSourceGroup(configs = [], makeQuery, { fetchImpl = fetch } = {}) {
   const allResults = [];
   const evidence = [];
+  const rowsByEvidence = new Map();
 
   for (const config of configs) {
     const query = makeQuery(config);
@@ -95,6 +96,7 @@ export async function runSourceGroup(configs = [], makeQuery, { fetchImpl = fetc
           query,
           url: config?.request?.urlTemplate || 'n/a',
           status: 'skipped',
+          attempts: 0,
           notes: coverageSkipReason,
           rawCount: 0,
           extractedCount: 0
@@ -111,7 +113,8 @@ export async function runSourceGroup(configs = [], makeQuery, { fetchImpl = fetc
           query,
           url: config?.request?.urlTemplate || 'n/a',
           status: 'skipped',
-          notes: 'Skipped because the order did not include any identifier required by this source template.',
+          attempts: 0,
+          notes: 'Skipped because the case did not include any identifier required by this source template.',
           rawCount: 0,
           extractedCount: 0
         })
@@ -123,6 +126,7 @@ export async function runSourceGroup(configs = [], makeQuery, { fetchImpl = fetc
       const out = await runConfiguredSource(config, query, { fetchImpl });
       allResults.push(...out.results);
       evidence.push(out.evidence);
+      if (out.evidence.status === 'found') rowsByEvidence.set(out.evidence, out.results);
     } catch (err) {
       const wrapped = err instanceof SourceAdapterError ? err : new SourceAdapterError(String(err?.message || err), {});
       evidence.push(
@@ -141,5 +145,5 @@ export async function runSourceGroup(configs = [], makeQuery, { fetchImpl = fetc
     }
   }
 
-  return { results: allResults, evidence };
+  return { results: allResults, evidence, rowsByEvidence };
 }

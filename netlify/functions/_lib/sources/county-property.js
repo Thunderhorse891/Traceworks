@@ -195,11 +195,23 @@ export async function searchCountyProperty({
   const regularConfigs = configs.filter((config) => config?.discovery?.multipath !== true);
   const results = new Map();
   const evidence = [];
+  const rowsByEvidence = new Map();
+  const criteria = { owner, address, parcel, alternateNames };
+
+  function collect(out, term) {
+    mergeResults(results, out.results, term, criteria);
+    evidence.push(...out.evidence);
+    // Preserve each distinct response even when the overview merges repeated parcel IDs.
+    for (const [entry, rows] of out.rowsByEvidence) {
+      rowsByEvidence.set(entry, rows.map((row) => ({
+        ...row, ...classifyPropertyResult(row, criteria), matchedQueries: [term]
+      })));
+    }
+  }
 
   if (regularConfigs.length) {
     const out = await runSourceGroup(regularConfigs, () => baseQuery, { fetchImpl });
-    mergeResults(results, out.results, owner || address || parcel || '', { owner, address, parcel, alternateNames });
-    evidence.push(...out.evidence);
+    collect(out, owner || address || parcel || '');
   }
 
   const paths = buildPropertySearchPaths({ owner, address, parcel, alternateNames });
@@ -207,9 +219,8 @@ export async function searchCountyProperty({
     if (!multipathConfigs.length) break;
     const query = { ...baseQuery, owner: path.term, searchStrategy: path.strategy };
     const out = await runSourceGroup(multipathConfigs, () => query, { fetchImpl });
-    mergeResults(results, out.results, path.term, { owner, address, parcel, alternateNames });
-    evidence.push(...out.evidence);
+    collect(out, path.term);
   }
 
-  return { results: [...results.values()], evidence };
+  return { results: [...results.values()], evidence, rowsByEvidence };
 }

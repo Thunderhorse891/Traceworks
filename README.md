@@ -1,63 +1,43 @@
-# TraceWorks
+# TraceWorks Desktop
 
-TraceWorks is a Netlify-hosted investigative PWA. The authoritative runtime lives in:
+Scout is the floating Windows research assistant for this edition of TraceWorks. It searches selected public indexes, ranks source snippets locally and builds a review brief from selected leads.
 
-- `public/` for the customer and operator web app
-- `netlify/functions/` for the production API and fulfillment pipeline
-- `tests/` for the maintained test suite
+This is a separate desktop distribution branch. It replaces the hosted storefront, order intake, billing, delivery queue, admin endpoints and Wix bundle. **Do not merge this branch into a branch serving the previous website unless retiring that entire product.** There are no public query endpoints. The static page only explains where to launch the app.
 
-Everything outside those paths should be treated as support tooling or removable legacy unless this README says otherwise.
+## Quick start
 
-## Truthfulness Rules
+With a packaged Windows x64 release, extract the whole ZIP and run **TraceWorks.exe**. Keep the runtime and app folders beside it. See [the user guide](desktop/START%20HERE.txt) for examples, search limits and data flow.
 
-- No simulated customer reports are shipped in the live app.
-- No mock checkout, mock order, or preview-only API path is part of the production flow.
-- The OSINT helper returns only cited hits that actually came back from providers in the current run.
-- Zero provider hits stays zero hits. The code does not inject fallback directories or placeholder corroboration.
-- Structured public-record evidence comes only from configured connectors or the built-in Texas-first source pack.
-- Paid checkout is launch-gated: if Stripe, delivery, storage, secure tracking, or source coverage is not truly ready, the app refuses new paid orders instead of pretending.
+The GitHub source tree intentionally excludes the compiled launcher, Windows runtime and model files. From the root of a fresh source checkout, use a trusted Python 3.12+ environment on Windows x64 or Linux to build the portable app.
 
-## Production Path
+```sh
+python desktop/source/build.py
+```
 
-- Static site: `public/`
-- Functions: `netlify/functions/`
-- Deploy config: `netlify.toml`
-- Storage:
-  - File mode for local/dev: `TRACEWORKS_STORAGE_DRIVER=file`
-  - REST KV for production: `TRACEWORKS_STORAGE_DRIVER=kv` plus `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`
-- Scheduled queue worker: `netlify/functions/process-queue-cron.js`
+The builder checks pinned hashes, stages the Windows CPython distribution and Minish Lab potion-base-8M weights, then compiles a small GUI launcher with Zig 0.14.1. No installer or persistent service runs. The generated directory is portable. Icon sources are included, and regenerating icons is optional and requires Pillow. Preserve the notices in desktop/THIRD-PARTY.txt and the runtime and model directories.
 
-## OSINT and Records
+## Research workflow
 
-There are two different data layers:
+- The desktop Python client uses fixed HTTPS search endpoints and no browser cookies. It never automatically visits returned pages. The operator selects providers and starts each request.
+- Nine public adapters cover GitHub, Bluesky, Mastodon, Stack Overflow, Wikipedia, Texas active franchise taxpayers, GLEIF, DOJ press releases and the Federal Register. Brave Search and CourtListener are optional and use provider keys entered for the session.
+- A public handle search is a query to four public profile indexes. Exact labels can belong to different people. Email-shaped terms only use web searches. There are no login attempts, registration tests or account recovery requests.
+- The two local text fields guide source selection and reranking. The CPU model uses a compact WordPiece implementation and normalized static embeddings. It retrieves passages from returned titles and excerpts, without generating a narrative or inferring identity. A source checkout with no model runs in keyword mode.
+- HTML and JSON exports include only selected leads, notes and search coverage. They are plaintext. Availability, timeouts and empty responses remain distinct. A response digest is not a copy of a web page.
 
-- `netlify/functions/_lib/public-records.js`
-  - Structured county/entity/probate connectors used by the live fulfillment workflows
-- `netlify/functions/_lib/osint.js`
-  - Open-web helper that aggregates cited leads from providers like DuckDuckGo, Wikipedia, Reddit, OpenCorporates, and optional Robin
+## Shared TraceWorks logic
 
-The live paid workflows are driven by `netlify/functions/_lib/tier-handlers.js`, `netlify/functions/_lib/source-modules.js`, and `netlify/functions/_lib/public-records.js`.
+The JavaScript research modules in netlify/functions/_lib remain available for offline development. They are not deployed as functions and the desktop does not execute the legacy network adapters. The desktop build imports the original research plans, checklist sections, public record families, Texas portal catalog and result vocabulary through scripts/desktop-catalog.mjs. This keeps automated HTTPS requests separate from manual county lookups. The JSON export has a sources array compatible with makeSourceResult. It uses not_verified for every selected item.
 
-## Local Work
+After editing shared plans or source configuration, regenerate the checked-in portable catalog with `npm run catalog`. Node 22+ and Python 3.12+ are used for verification. The tests run offline with synthetic data.
 
-- Install dependencies: `npm install`
-- Syntax check: `node scripts/check-syntax.mjs`
-- Launch audit: `node scripts/launch-audit.mjs`
-- Generate runtime secrets: `node scripts/generate-launch-secrets.mjs`
-- Print Netlify env template: `node scripts/netlify-env-template.mjs --url https://your-site.example`
-- Live smoke test: `node scripts/live-smoke.mjs --url https://your-deployed-site.example [--admin-key ...]`
-- Build Wix custom element bridge: `node scripts/build-wix-custom-element.mjs --app-url https://your-site.example`
-- Tests: `node --test --test-isolation=none --test-concurrency=1`
-- Local dev: `npx netlify dev`
+```sh
+npm ci
+npm run ci
+python desktop/tests/gui_smoke.py
+```
 
-Production launch notes live in `docs/production-launch.md`.
+The last check needs a graphical session and Tk. On Windows, if the Python executable is named python instead of python3, run `npm run lint:js`, `node scripts/desktop-catalog.mjs --check`, `npm test` and `python -B -m unittest discover -s desktop/tests` separately.
 
-## CI and Deployment
+## Deployment boundary
 
-- GitHub Actions CI lives at `.github/workflows/ci.yml` and runs the same repo verification command used locally: `npm run ci`.
-- Netlify is the only supported deployment target for the live app. `netlify.toml` is authoritative for publish, functions, schedule, redirects, and site security headers.
-- Static security headers, including the site-wide Content Security Policy, are defined in `netlify.toml`.
-
-## Repo Cleanup Policy
-
-If a file duplicates `public/` or `netlify/functions/`, ships retired sample content, or contains mock/simulated production behavior, it should be removed instead of kept around “just in case.”
+There is no auto-updater or code signing in this build. Verify and approve the executable on a Windows test machine before using client information. Managed-device controls may prevent unsigned programs from running. Browser activity and provider logs are outside Scout's control. Choose approved destinations for reports and keep confidential information out of public queries.

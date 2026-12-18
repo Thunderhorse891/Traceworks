@@ -122,14 +122,12 @@ function prohibitedPurposeErrors(payload) {
   );
 }
 
-export function normalizeCheckoutPayload(raw) {
+export function normalizeResearchPayload(raw = {}) {
   const subjectName = clean(raw.companyName || raw.subjectName);
   const { lastKnownAddress, websiteProfile } = normalizeAddressAndProfile(raw);
 
   return {
     packageId: clean(raw.packageId),
-    customerName: clean(raw.customerName),
-    customerEmail: normalizeOptionalEmail(raw.customerEmail),
     // Legacy alias kept for compatibility with older handlers/tests.
     companyName: subjectName,
     subjectName,
@@ -148,8 +146,6 @@ export function normalizeCheckoutPayload(raw) {
     subjectEmail: normalizeOptionalEmail(raw.subjectEmail),
     requestedFindings: cleanLong(raw.requestedFindings, 1600),
     goals: cleanLong(raw.goals, 1600),
-    legalConsent: raw.legalConsent === true || raw.legalConsent === 'on' || raw.legalConsent === 'true',
-    tosConsent: raw.tosConsent === true || raw.tosConsent === 'on' || raw.tosConsent === 'true',
   };
 }
 
@@ -164,7 +160,7 @@ function secondaryProbateSignals(payload) {
   ].filter(Boolean);
 }
 
-export function validateCheckoutPayload(payload) {
+export function validateResearchPayload(payload) {
   const errors = [];
   const currentYear = new Date().getFullYear();
   const phoneDigits = payload.subjectPhone.replace(/[^\d]/g, '');
@@ -172,8 +168,6 @@ export function validateCheckoutPayload(payload) {
   if (!payload.packageId) errors.push('Package selection is required.');
   else if (!VALID_PACKAGE_IDS.includes(payload.packageId)) errors.push('Invalid package selection.');
 
-  if (!payload.customerName || payload.customerName.length < 2) errors.push('Requestor name is required.');
-  if (!payload.customerEmail || !EMAIL_RE.test(payload.customerEmail)) errors.push('A valid requestor email is required.');
   if (!payload.subjectName || payload.subjectName.length < 2) errors.push('Primary subject name is required.');
   if (!payload.county || payload.county.length < 2) errors.push('Target county is required.');
 
@@ -214,9 +208,6 @@ export function validateCheckoutPayload(payload) {
   if (payload.packageId === 'probate_heirship' && secondaryProbateSignals(payload).length === 0) {
     errors.push('Probate research requires at least one additional identifier such as death year, date of birth, address, alias, phone, or email.');
   }
-
-  if (!payload.legalConsent) errors.push('Legal use acknowledgement is required.');
-  if (!payload.tosConsent) errors.push('Terms consent is required.');
 
   return errors;
 }
@@ -266,10 +257,8 @@ export function buildInputCriteria(payload) {
 
 export function resolveInvestigationInput(order = {}) {
   const source = order.input_criteria || {};
-  const normalized = normalizeCheckoutPayload({
+  const normalized = normalizeResearchPayload({
     packageId: order.packageId || source.packageId,
-    customerName: order.customerName || '',
-    customerEmail: order.customerEmail || '',
     subjectName: source.subjectName || order.subjectName || source.companyName || '',
     companyName: source.companyName || source.subjectName || order.subjectName || '',
     subjectType: source.subjectType || order.subjectType || 'person',
@@ -286,8 +275,6 @@ export function resolveInvestigationInput(order = {}) {
     subjectEmail: source.subjectEmail || order.subjectEmail || '',
     requestedFindings: source.requestedFindings || order.requestedFindings || '',
     goals: source.goals || order.goals || '',
-    legalConsent: true,
-    tosConsent: true,
   });
 
   return buildInputCriteria(normalized);

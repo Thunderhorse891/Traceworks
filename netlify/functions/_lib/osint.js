@@ -96,7 +96,7 @@ async function fetchJson(url, fetchImpl, timeoutMs = 9000, init = {}) {
 
 function normalizeRecord(record, provider, fallbackType = 'open-web') {
   const url = record.url || record.FirstURL || '';
-  if (!url) return null;
+  if (!/^https?:\/\//i.test(url) || domainOf(url) === 'unknown') return null;
   return {
     title: (record.title || record.Text || record.name || 'Public web record').trim(),
     url,
@@ -598,10 +598,10 @@ export async function gatherOsint(query, opts = {}) {
   const fetchImpl = opts.fetchImpl || fetch;
   const env = opts.env || process.env;
   const packageId = canonicalPackageId(opts.packageId || 'standard') || 'standard';
-  const openWebEnabled = opts.allowOpenWeb === true || getPackage(packageId)?.openWebEnabled !== false;
+  const openWebEnabled = opts.allowOpenWeb ?? (getPackage(packageId)?.openWebEnabled !== false);
   const queries = openWebEnabled ? buildQueries(query, packageId) : [];
   const providers = openWebEnabled ? buildProviders(env, { ...opts, packageId }) : [];
-  const osintCategories = uniqueStrings(opts.osintCategories || packageOsintCategories(packageId));
+  const osintCategories = openWebEnabled ? uniqueStrings(opts.osintCategories || packageOsintCategories(packageId)) : [];
   const preferredProviders = providerPreferencesForCategories(osintCategories);
 
   const settled = await runQueriesAcrossProviders(queries, providers, fetchImpl);
@@ -635,6 +635,8 @@ export async function gatherOsint(query, opts = {}) {
     );
   }
 
+  // The audit trail includes failed, empty and skipped lookups. Only hits count.
+  const totalStructuredEvidence = publicRecords?.evidence?.filter((item) => item.status === 'found').length ?? 0;
   const providerNoteParts = [];
   if (!openWebEnabled) {
     providerNoteParts.push('Open-web enrichment is intentionally disabled for this package; only configured public-record connectors are used.');
@@ -644,13 +646,13 @@ export async function gatherOsint(query, opts = {}) {
     providerNoteParts.push('No open-web OSINT providers returned sourceable hits for this query plan in this run.');
   }
   if (categoryResults.length) {
-    providerNoteParts.push(`Repo-mapped category scrapers executed ${categoryResults.length} category plan(s) backed by ${repoReferences.length} GitHub repo reference(s).`);
+    providerNoteParts.push(`Provider searches used ${categoryResults.length} category plan(s). The ${repoReferences.length} linked repositories are references only.`);
   }
   if (preferredProviders.length) {
     providerNoteParts.push(`Provider preference stack for this package: ${preferredProviders.join(', ')}.`);
   }
   if (publicRecords?.evidence?.length) {
-    providerNoteParts.push(`Structured public-record connectors returned ${publicRecords.evidence.length} evidence item(s).`);
+    providerNoteParts.push(`Structured public-record connectors returned ${totalStructuredEvidence} evidence item(s) across ${publicRecords.evidence.length} logged checks.`);
   }
 
   return {
@@ -662,9 +664,9 @@ export async function gatherOsint(query, opts = {}) {
     providerHealth: health,
     providerNote: providerNoteParts.join(' '),
     coverage: {
-      totalSources: aggregated.length + (publicRecords?.evidence?.length || 0),
+      totalSources: aggregated.length + totalStructuredEvidence,
       totalOpenWebSources: aggregated.length,
-      totalStructuredEvidence: publicRecords?.evidence?.length || 0,
+      totalStructuredEvidence,
       totalRepoCategoryRuns: categoryResults.length,
       distinctDomains: new Set(aggregated.map((s) => s.domain || domainOf(s.url))).size,
       providersWithHits: healthyProviders.size

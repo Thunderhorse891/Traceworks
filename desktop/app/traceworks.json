@@ -1,0 +1,188 @@
+{
+  "topics": [
+    {
+      "id": "standard",
+      "name": "Standard Property Snapshot",
+      "sections": [
+        "County Appraisal Property Search",
+        "Owner, Address, and Property Identifier Cross-Check",
+        "Source Trace and Discrepancy Notes"
+      ],
+      "keywords": [
+        "property owner",
+        "parcel",
+        "tax assessment",
+        "appraisal district"
+      ],
+      "families": [
+        "countyProperty"
+      ]
+    },
+    {
+      "id": "ownership_encumbrance",
+      "name": "Ownership & Encumbrance Intelligence Report",
+      "sections": [
+        "County Appraisal District Lookup",
+        "County Clerk Deed Index",
+        "Grantor-Grantee Index",
+        "Mortgage / Trust Deed Index",
+        "Chain-of-Title Continuity Analysis"
+      ],
+      "keywords": [
+        "deed index",
+        "grantor grantee",
+        "mortgage",
+        "lien"
+      ],
+      "families": [
+        "countyProperty",
+        "countyRecorder"
+      ]
+    },
+    {
+      "id": "probate_heirship",
+      "name": "Probate & Heirship Investigation Report",
+      "sections": [
+        "Obituary Index",
+        "Probate Case Index",
+        "Licensed People Association Lookup",
+        "Heir Candidate Scoring"
+      ],
+      "keywords": [
+        "obituary",
+        "probate case",
+        "heir",
+        "beneficiary"
+      ],
+      "families": [
+        "probateIndex"
+      ]
+    },
+    {
+      "id": "asset_network",
+      "name": "Asset & Property Network Report",
+      "sections": [
+        "County Appraisal District Lookup",
+        "Tax Collector / Assessment Record",
+        "Parcel GIS Lookup",
+        "County Clerk Deed Index",
+        "Grantor-Grantee Index",
+        "Chain-of-Title Continuity Analysis"
+      ],
+      "keywords": [
+        "property holdings",
+        "grantor grantee",
+        "entity holdings",
+        "parcel network"
+      ],
+      "families": [
+        "countyProperty",
+        "countyRecorder",
+        "entitySearch"
+      ]
+    },
+    {
+      "id": "comprehensive",
+      "name": "Comprehensive Investigative Report",
+      "sections": [
+        "County Appraisal District Lookup",
+        "Tax Collector / Assessment Record",
+        "Parcel GIS Lookup",
+        "County Clerk Deed Index",
+        "Grantor-Grantee Index",
+        "Mortgage / Trust Deed Index",
+        "Chain-of-Title Continuity Analysis",
+        "Obituary Index",
+        "Probate Case Index",
+        "Licensed People Association Lookup",
+        "Heir Candidate Scoring",
+        "Cross-Source Discrepancy Analysis",
+        "Confidence Matrix",
+        "Recommended Next Steps"
+      ],
+      "keywords": [
+        "property owner",
+        "deed index",
+        "probate case",
+        "heir",
+        "beneficiary"
+      ],
+      "families": [
+        "countyProperty",
+        "countyRecorder",
+        "probateIndex",
+        "entitySearch"
+      ]
+    }
+  ],
+  "portals": [
+    {
+      "name": "Williamson Central Appraisal District",
+      "url": "https://www.wcad.org/",
+      "family": "countyProperty",
+      "counties": [
+        "Williamson"
+      ]
+    },
+    {
+      "name": "Harris County Clerk Real Property Search",
+      "url": "https://cclerk.hctx.net/Applications/WebSearch/RP.aspx",
+      "family": "countyRecorder",
+      "counties": [
+        "Harris"
+      ]
+    },
+    {
+      "name": "Dallas County Clerk Recorder Search",
+      "url": "https://dallascounty.org/services/record-search/",
+      "family": "countyRecorder",
+      "counties": [
+        "Dallas"
+      ]
+    },
+    {
+      "name": "Travis County Probate Search",
+      "url": "https://odysseyweb.traviscountytx.gov/Portal",
+      "family": "probateIndex",
+      "counties": [
+        "Travis"
+      ]
+    },
+    {
+      "name": "Tarrant County Probate Search",
+      "url": "https://www.tarrantcountytx.gov/en/county-clerk/civil-courts/probate-courts/online-searches.html",
+      "family": "probateIndex",
+      "counties": [
+        "Tarrant"
+      ]
+    },
+    {
+      "name": "Texas Comptroller Franchise Tax Account Status",
+      "url": "https://comptroller.texas.gov/taxes/franchise/account-status/search",
+      "family": "entitySearch",
+      "counties": []
+    },
+    {
+      "name": "SEC EDGAR Company Search",
+      "url": "https://www.sec.gov/edgar/search/",
+      "family": "entitySearch",
+      "counties": []
+    }
+  ],
+  "status": {
+    "FOUND": "found",
+    "PARTIAL": "partial",
+    "NOT_FOUND": "not_found",
+    "SKIPPED": "skipped",
+    "UNAVAILABLE": "unavailable",
+    "BLOCKED": "blocked",
+    "ERROR": "error"
+  },
+  "confidence": {
+    "CONFIRMED": "confirmed",
+    "LIKELY": "likely",
+    "POSSIBLE": "possible",
+    "CONFLICTING": "conflicting",
+    "NOT_VERIFIED": "not_verified"
+  }
+}

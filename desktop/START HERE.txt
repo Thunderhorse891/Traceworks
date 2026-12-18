@@ -1,0 +1,88 @@
+TRACEWORKS   /   SCOUT                                  Windows x64 · 2.0
+
+GET STARTED
+
+1. In File Explorer, right-click the ZIP and choose Extract All.
+   Keep the extracted folder together in a location approved by your firm.
+2. Open TraceWorks.exe. The portable build contains Python and the local model.
+   To put Scout on your desktop, make a shortcut to TraceWorks.exe.
+3. Select Float for the always-on-top owl. Drag to move it. Click it to
+   reopen the window. Right-click to quit. Closing clears the session.
+
+No administrator access, startup task or payment account is needed.
+This build is unsigned. If Windows or firm policy blocks it, use IT review.
+Do not turn off security settings.
+
+TRY IT WITHOUT CLIENT DATA
+
+  Public search term       @NASA
+  Optional local question  Public profiles
+
+Check the four selected providers and choose Search. Open Source log to see
+which completed. In Leads, ask about a topic such as space exploration.
+Scout shows matching title and snippet text. Check Open source, then use
+Add to brief. Edit your note in Brief. Export brief creates an HTML file.
+Open it and press Ctrl+P to print or save a PDF. JSON is a separate export.
+
+  Public search term       Microsoft
+  Optional local question  Texas business registrations
+
+Use Business mode and select Texas franchise tax. It looks for active
+taxpayers whose names start with your term. Compare the filing identifier
+and entity name with the Comptroller's official records. Other registries
+have different coverage.
+
+  Optional local question  Probate filings in Williamson County
+
+Choose Courts and then Web & records. Select the court portal and search
+its index manually. Scout does not submit county forms, buy documents or
+automatically retrieve court files. DOJ releases are news, not court
+decisions. A clerk's search may need an account or payment.
+To add a manual citation, choose Add a source, enter a public URL and
+title, and note the docket number, filing date or page you reviewed.
+Never paste private access links, session URLs or credentials.
+
+WHAT GOES WHERE
+
+- The first field goes to checked services only when you start a search.
+  Browser search buttons submit your term to the named website. A leading
+  @ is removed for profile searches. Email-shaped input goes to Web only.
+  Official portal links open without sending your term. A service may log
+  queries, timestamps and network information. Your browser may keep history.
+- Keep privileged facts, internal notes and client files out of public
+  queries. Only search public material authorized for the assignment.
+- The goal field and questions about results stay in Scout. Local AI ranks
+  leads and retrieves passages from snippets. It does not read the full
+  linked pages, infer identity or make legal findings.
+- No external AI login is required. Optional Brave Search and CourtListener
+  keys go only to their respective providers, and usage may incur charges.
+  Enter approved keys under API keys, then check those providers. New
+  clears the working brief. To forget keys, select Clear keys or quit.
+- Up to eight leads per provider per search. The four profile indexes do
+  not cover every website. Use the public web buttons for broader coverage.
+  No result, downtime and a blocked request have different meanings.
+  A matching label is not proof of identity or account ownership.
+- Scout keeps the session in memory. HTML/JSON exports are unencrypted and
+  include the query, selected leads, reviewer notes and provider log.
+  Save only to an approved folder. Scout does not email, upload, monitor
+  your screen, or automatically save to a matter. Record the original
+  source separately if needed. These reports are not forensic captures.
+
+TROUBLESHOOTING
+
+If the app cannot start, confirm the ZIP has finished extracting. Use a
+short folder path. Confirm app, runtime and TraceWorks.exe are together.
+The supplied runtime is Windows x64. An IT reviewer can see startup errors
+from a terminal opened inside the extracted folder with this command.
+
+    runtime\python.exe -I -S -B -X utf8 app\start.py
+
+For a local interface test with synthetic data and no live lookups, close
+the app and run the following from that same folder.
+
+    runtime\python.exe -I -S -B -X utf8 tests\gui_smoke.py
+
+If a service is unavailable, check Source log. Use its public website,
+check provider permissions or wait for a rate limit to reset. Stop waiting
+does not recall a request already sent. Press Ctrl+N to start a new search
+session and Ctrl+L to go to Search. Esc switches to the floating owl.
